@@ -1,0 +1,4422 @@
+-- BeastCare Forever tame-learned pet ability database.
+-- Data compiled from the Petopia information supplied for BeastCare.
+-- Trainer-only abilities are intentionally excluded.
+-- Do not store character- or pet-specific learned state in this file.
+
+BeastCare = BeastCare or {}
+BeastCare.Abilities = {
+    ["bite"] = {
+        name = "Bite",
+        learnedBy = {
+            "Bat",
+            "Bear",
+            "Boar",
+            "Carrion Bird",
+            "Cat",
+            "Core Hound",
+            "Crocolisk",
+            "Fox",
+            "Gorilla",
+            "Hyena",
+            "Raptor",
+            "Spider",
+            "Tallstrider",
+            "Turtle",
+            "Wind Serpent",
+            "Wolf",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 17253,
+                petLevel = 1,
+                trainingCost = 1,
+                sources = {
+                    {
+                        creature = "Juvenile Vuldren",
+                        family = "Fox",
+                        level = "1",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Ragged Scavenger",
+                        family = "Wolf",
+                        level = "2-3",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Night Web Spider",
+                        family = "Spider",
+                        level = "3-4",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Forest Spider",
+                        family = "Spider",
+                        level = "5-6",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Night Web Matriarch",
+                        family = "Spider",
+                        level = "5",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Githyiss the Vile",
+                        family = "Spider",
+                        level = "5",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Prairie Wolf",
+                        family = "Wolf",
+                        level = "5-6",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Vuldren",
+                        family = "Fox",
+                        level = "6",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Snow Tracker Wolf",
+                        family = "Wolf",
+                        level = "6-7",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Gray Forest Wolf",
+                        family = "Wolf",
+                        level = "7-8",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Webwood Venomfang",
+                        family = "Spider",
+                        level = "7-8",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Winter Wolf",
+                        family = "Wolf",
+                        level = "7-8",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Mother Fang",
+                        family = "Spider",
+                        level = "7",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Prairie Stalker",
+                        family = "Wolf",
+                        level = "7-8",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Ukorsbane",
+                        family = "Spider",
+                        level = "8",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Dreadmaw Crocolisk",
+                        family = "Crocolisk",
+                        level = "9-11",
+                        zone = "Durotar",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Forest Spider",
+                        family = "Spider",
+                        level = "5-6",
+                        zone = "Elwynn Forest",
+                    },
+                    Horde = {
+                        creature = "Ragged Scavenger",
+                        family = "Wolf",
+                        level = "2-3",
+                        zone = "Tirisfal Glades",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 17255,
+                petLevel = 8,
+                trainingCost = 4,
+                sources = {
+                    {
+                        creature = "Vulgara the Insatiable",
+                        family = "Fox",
+                        level = "8",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Starving Winter Wolf",
+                        family = "Wolf",
+                        level = "8-9",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Prowler",
+                        family = "Wolf",
+                        level = "9-10",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Bloodtalon Matriarch",
+                        family = "Raptor",
+                        level = "9",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Prairie Wolf Alpha",
+                        family = "Wolf",
+                        level = "9-10",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Vicious Night Web Spider",
+                        family = "Spider",
+                        level = "9-10",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Giant Webwood Spider",
+                        family = "Spider",
+                        level = "10-11",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Timber",
+                        family = "Wolf",
+                        level = "10",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Forest Lurker",
+                        family = "Spider",
+                        level = "10-11",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Coyote",
+                        family = "Wolf",
+                        level = "10-11",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Vuldren Alpha",
+                        family = "Fox",
+                        level = "10",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Worg",
+                        family = "Wolf",
+                        level = "10-11",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Coyote Packleader",
+                        family = "Wolf",
+                        level = "11-12",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Lady Sathrah",
+                        family = "Spider",
+                        level = "12",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Sri'Skulk",
+                        family = "Spider",
+                        level = "13",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Loch Crocolisk",
+                        family = "Crocolisk",
+                        level = "14-15",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Daggerfang",
+                        family = "Crocolisk",
+                        level = "15",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Oasis Snapjaw",
+                        family = "Turtle",
+                        level = "15-16",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Tarantula",
+                        family = "Spider",
+                        level = "15-16",
+                        zone = "Redridge Mountains",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Starving Winter Wolf",
+                        family = "Wolf",
+                        level = "8-9",
+                        zone = "Dun Morogh",
+                    },
+                    Horde = {
+                        creature = "Bloodtalon Matriarch",
+                        family = "Raptor",
+                        level = "9",
+                        zone = "Durotar",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 17256,
+                petLevel = 16,
+                trainingCost = 7,
+                sources = {
+                    {
+                        creature = "Deepmoss Creeper",
+                        family = "Spider",
+                        level = "16-17",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Bloodsnout Worg",
+                        family = "Wolf",
+                        level = "16-17",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Wood Lurker",
+                        family = "Spider",
+                        level = "17-18",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Greater Tarantula",
+                        family = "Spider",
+                        level = "19-20",
+                        zone = "Redridge Mountains",
+                    },
+                    {
+                        creature = "Shanda the Spinner",
+                        family = "Spider",
+                        level = "19",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Ghostpaw Runner",
+                        family = "Wolf",
+                        level = "19-20",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Deepmoss Webspinner",
+                        family = "Spider",
+                        level = "19-20",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Strider Clutchmother",
+                        family = "Tallstrider",
+                        level = "20",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Forest Moss Creeper",
+                        family = "Spider",
+                        level = "20-21",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Kresh",
+                        family = "Turtle",
+                        level = "20",
+                        zone = "Wailing Caverns (Dungeon)",
+                    },
+                    {
+                        creature = "Besseleth",
+                        family = "Spider",
+                        level = "21",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Green Recluse",
+                        family = "Spider",
+                        level = "21-22",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Large Loch Crocolisk",
+                        family = "Crocolisk",
+                        level = "22",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Aku'mai Fisher",
+                        family = "Turtle",
+                        level = "23-24",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Chatter",
+                        family = "Spider",
+                        level = "23",
+                        zone = "Redridge Mountains",
+                    },
+                    {
+                        creature = "Lupos",
+                        family = "Wolf",
+                        level = "23",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Creepthess",
+                        family = "Spider",
+                        level = "24",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Wood Lurker",
+                        family = "Spider",
+                        level = "17-18",
+                        zone = "Loch Modan",
+                    },
+                    Horde = {
+                        creature = "Bloodsnout Worg",
+                        family = "Wolf",
+                        level = "16-17",
+                        zone = "Silverpine Forest",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 17257,
+                petLevel = 24,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Black Ravager",
+                        family = "Wolf",
+                        level = "24-25",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Leech Widow",
+                        family = "Spider",
+                        level = "24",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Giant Moss Creeper",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Black Ravager Mastiff",
+                        family = "Wolf",
+                        level = "25-26",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Ghamoo-ra",
+                        family = "Turtle",
+                        level = "25",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Giant Wetlands Crocolisk",
+                        family = "Crocolisk",
+                        level = "25-26",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Elder Moss Creeper",
+                        family = "Spider",
+                        level = "26-27",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Highland Tortoise",
+                        family = "Turtle",
+                        level = "26",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Aku'mai Snapjaw",
+                        family = "Crab",
+                        level = "26-27",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Ghostpaw Alpha",
+                        family = "Wolf",
+                        level = "27-28",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Naraxis",
+                        family = "Spider",
+                        level = "27",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Highland Spider",
+                        family = "Spider",
+                        level = "27-28",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Wildthorn Lurker",
+                        family = "Spider",
+                        level = "28-29",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Snapjaw",
+                        family = "Turtle",
+                        level = "30-31",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Cranky Benj",
+                        family = "Turtle",
+                        level = "32",
+                        zone = "Alterac Mountains",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Black Ravager",
+                        family = "Wolf",
+                        level = "24-25",
+                        zone = "Duskwood",
+                    },
+                    Horde = {
+                        creature = "Giant Moss Creeper",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 17258,
+                petLevel = 32,
+                trainingCost = 13,
+                sources = {
+                    {
+                        creature = "Plains Creeper",
+                        family = "Spider",
+                        level = "32-33",
+                        zone = "Arathi Highlands",
+                    },
+                    {
+                        creature = "Sparkleshell Snapper",
+                        family = "Turtle",
+                        level = "34-35",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Darkfang Spider",
+                        family = "Spider",
+                        level = "35-36",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Giant Plains Creeper",
+                        family = "Spider",
+                        level = "35-36",
+                        zone = "Arathi Highlands",
+                    },
+                    {
+                        creature = "Crag Coyote",
+                        family = "Wolf",
+                        level = "35-36",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Drywallow Crocolisk",
+                        family = "Crocolisk",
+                        level = "35-36",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Mudrock Tortoise",
+                        family = "Turtle",
+                        level = "36-37",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Darkfang Lurker",
+                        family = "Spider",
+                        level = "36-37",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Darkfang Creeper",
+                        family = "Spider",
+                        level = "38-39",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Mottled Drywallow Crocolisk",
+                        family = "Crocolisk",
+                        level = "38-39",
+                        zone = "Dustwallow Marsh",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Plains Creeper",
+                        family = "Spider",
+                        level = "32-33",
+                        zone = "Arathi Highlands",
+                    },
+                    Horde = {
+                        creature = "Sparkleshell Snapper",
+                        family = "Turtle",
+                        level = "34-35",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 6,
+                spellID = 17259,
+                petLevel = 40,
+                trainingCost = 17,
+                sources = {
+                    {
+                        creature = "Barnabus",
+                        family = "Wolf",
+                        level = "38",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Ripscale",
+                        family = "Crocolisk",
+                        level = "39",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Drywallow Daggermaw",
+                        family = "Crocolisk",
+                        level = "40-41",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Longtooth Runner",
+                        family = "Wolf",
+                        level = "40-41",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Deathstrike Tarantula",
+                        family = "Spider",
+                        level = "40-41",
+                        zone = "Swamp of Sorrows",
+                    },
+                    {
+                        creature = "Mudrock Snapjaw",
+                        family = "Turtle",
+                        level = "41-42",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Sawtooth Snapper",
+                        family = "Crocolisk",
+                        level = "41-42",
+                        zone = "Swamp of Sorrows",
+                    },
+                    {
+                        creature = "Snarler",
+                        family = "Wolf",
+                        level = "42",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Old Cliff Jumper",
+                        family = "Wolf",
+                        level = "42",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Deadmire",
+                        family = "Crocolisk",
+                        level = "45",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Timberweb Recluse",
+                        family = "Spider",
+                        level = "47-48",
+                        zone = "Azshara",
+                    },
+                    {
+                        creature = "Felpaw Wolf",
+                        family = "Wolf",
+                        level = "47-48",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Death Howl",
+                        family = "Wolf",
+                        level = "49",
+                        zone = "Felwood",
+                    },
+                },
+            },
+            {
+                rank = 7,
+                spellID = 17260,
+                petLevel = 48,
+                trainingCost = 21,
+                sources = {
+                    {
+                        creature = "Rekk'tilac",
+                        family = "Spider",
+                        level = "48",
+                        zone = "Searing Gorge",
+                    },
+                    {
+                        creature = "Saltwater Snapjaw",
+                        family = "Turtle",
+                        level = "49-50",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Sewer Beast",
+                        family = "Crocolisk",
+                        level = "50",
+                        zone = "Stormwind City",
+                    },
+                    {
+                        creature = "Vilebranch Raiding Wolf",
+                        family = "Wolf",
+                        level = "50-51",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Cave Creeper",
+                        family = "Spider",
+                        level = "50-52",
+                        zone = "Blackrock Depths (Dungeon)",
+                    },
+                    {
+                        creature = "Ironback",
+                        family = "Turtle",
+                        level = "51",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Felpaw Ravager",
+                        family = "Wolf",
+                        level = "51-52",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Uhk'loc",
+                        family = "Gorilla",
+                        level = "52",
+                        zone = "Un'Goro Crater",
+                    },
+                    {
+                        creature = "Diseased Wolf",
+                        family = "Wolf",
+                        level = "53-54",
+                        zone = "Western Plaguelands",
+                    },
+                    {
+                        creature = "Plague Lurker",
+                        family = "Spider",
+                        level = "54-55",
+                        zone = "Western Plaguelands",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Sewer Beast",
+                        family = "Crocolisk",
+                        level = "50",
+                        zone = "Stormwind City",
+                    },
+                },
+            },
+            {
+                rank = 8,
+                spellID = 17261,
+                petLevel = 56,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Bloodaxe Worg",
+                        family = "Wolf",
+                        level = "56-57",
+                        zone = "Blackrock Spire (Dungeon)",
+                    },
+                    {
+                        creature = "Giant Moonstrider",
+                        family = "Tallstrider",
+                        level = "60",
+                        zone = "Moonglade",
+                    },
+                },
+            },
+        },
+    },
+    ["charge"] = {
+        name = "Charge",
+        learnedBy = {
+            "Boar",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 7371,
+                petLevel = 1,
+                trainingCost = 5,
+                sources = {
+                    {
+                        creature = "Mottled Boar",
+                        family = "Boar",
+                        level = "1-2",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Young Thistle Boar",
+                        family = "Boar",
+                        level = "1-2",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Thistle Boar",
+                        family = "Boar",
+                        level = "2-3",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Small Crag Boar",
+                        family = "Boar",
+                        level = "3",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Battleboar",
+                        family = "Boar",
+                        level = "3-4",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Bristleback Battleboar",
+                        family = "Boar",
+                        level = "4-5",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Crag Boar",
+                        family = "Boar",
+                        level = "5-6",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Stonetusk Boar",
+                        family = "Boar",
+                        level = "5-6",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Dire Mottled Boar",
+                        family = "Boar",
+                        level = "6-7",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Large Crag Boar",
+                        family = "Boar",
+                        level = "6-7",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Elder Crag Boar",
+                        family = "Boar",
+                        level = "7-8",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Rockhide Boar",
+                        family = "Boar",
+                        level = "7-8",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Porcine Entourage",
+                        family = "Boar",
+                        level = "7",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Elder Mottled Boar",
+                        family = "Boar",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Princess",
+                        family = "Boar",
+                        level = "9",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Scarred Crag Boar",
+                        family = "Boar",
+                        level = "9-10",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Mountain Boar",
+                        family = "Boar",
+                        level = "10-11",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Longsnout",
+                        family = "Boar",
+                        level = "10-11",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Corrupted Mottled Boar",
+                        family = "Boar",
+                        level = "10-11",
+                        zone = "Durotar",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Young Thistle Boar",
+                        family = "Boar",
+                        level = "1-2",
+                        zone = "Teldrassil",
+                    },
+                    Horde = {
+                        creature = "Mottled Boar",
+                        family = "Boar",
+                        level = "1-2",
+                        zone = "Durotar",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 26177,
+                petLevel = 12,
+                trainingCost = 9,
+                sources = {
+                    {
+                        creature = "Young Goretusk",
+                        family = "Boar",
+                        level = "12-13",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Mangy Mountain Boar",
+                        family = "Boar",
+                        level = "14-15",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Goretusk",
+                        family = "Boar",
+                        level = "14-15",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Great Goretusk",
+                        family = "Boar",
+                        level = "16-17",
+                        zone = "Westfall; Redridge Mountains",
+                    },
+                    {
+                        creature = "Elder Mountain Boar",
+                        family = "Boar",
+                        level = "16-17",
+                        zone = "Loch Modan",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Young Goretusk",
+                        family = "Boar",
+                        level = "12-13",
+                        zone = "Westfall",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 26178,
+                petLevel = 24,
+                trainingCost = 13,
+                sources = {
+                    {
+                        creature = "Bellygrub",
+                        family = "Boar",
+                        level = "24",
+                        zone = "Redridge Mountains",
+                    },
+                    {
+                        creature = "Agam'ar",
+                        family = "Boar",
+                        level = "24-25",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Raging Agam'ar",
+                        family = "Boar",
+                        level = "25-26",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Rotting Agam'ar",
+                        family = "Boar",
+                        level = "27-28",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Bellygrub",
+                        family = "Boar",
+                        level = "24",
+                        zone = "Redridge Mountains",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 26179,
+                petLevel = 36,
+                trainingCost = 17,
+                sources = {
+                    {
+                        creature = "Mature Paletusk",
+                        family = "Boar",
+                        level = "38-39",
+                        zone = "Riverglades",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 26201,
+                petLevel = 48,
+                trainingCost = 21,
+                sources = {
+                    {
+                        creature = "Ashmane Boar",
+                        family = "Boar",
+                        level = "48-49",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Grunter",
+                        family = "Boar",
+                        level = "50",
+                        zone = "Blasted Lands",
+                    },
+                },
+            },
+            {
+                rank = 6,
+                spellID = 27685,
+                petLevel = 60,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Plagued Swine",
+                        family = "Boar",
+                        level = "60",
+                        zone = "Eastern Plaguelands",
+                    },
+                },
+            },
+        },
+    },
+    ["claw"] = {
+        name = "Claw",
+        learnedBy = {
+            "Bear",
+            "Bird of Prey",
+            "Carrion Bird",
+            "Cat",
+            "Crab",
+            "Raptor",
+            "Scorpid",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 16827,
+                petLevel = 1,
+                trainingCost = 1,
+                sources = {
+                    {
+                        creature = "Scorpid Worker",
+                        family = "Scorpid",
+                        level = "3",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Scrawny Ursera",
+                        family = "Bear",
+                        level = "3-4",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Ursera Scavenger",
+                        family = "Bear",
+                        level = "4",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Sarkoth",
+                        family = "Scorpid",
+                        level = "4",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Strigid Owl",
+                        family = "Bird of Prey",
+                        level = "5-6",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Urs'anah",
+                        family = "Bear",
+                        level = "5",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Pygmy Surf Crawler",
+                        family = "Crab",
+                        level = "5-6",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Swoop",
+                        family = "Carrion Bird",
+                        level = "7-9",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Black Bear",
+                        family = "Bear",
+                        level = "7",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Ice Claw Bear",
+                        family = "Bear",
+                        level = "7-8",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Highlands Ursera",
+                        family = "Bear",
+                        level = "7-8",
+                        zone = "Zephras Isle",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Strigid Owl",
+                        family = "Bird of Prey",
+                        level = "5-6",
+                        zone = "Teldrassil",
+                    },
+                    Horde = {
+                        creature = "Scorpid Worker",
+                        family = "Scorpid",
+                        level = "3",
+                        zone = "Durotar",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 16828,
+                petLevel = 8,
+                trainingCost = 4,
+                sources = {
+                    {
+                        creature = "Young Forest Bear",
+                        family = "Bear",
+                        level = "8-9",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Strigid Hunter",
+                        family = "Bird of Prey",
+                        level = "8-9",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Windsong Crawler",
+                        family = "Crab",
+                        level = "8-9",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Venomtail Scorpid",
+                        family = "Scorpid",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Encrusted Surf Crawler",
+                        family = "Crab",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Shadowgale Ursera",
+                        family = "Bear",
+                        level = "10-11",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Matriarch Bristlefur",
+                        family = "Bear",
+                        level = "10",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Ghostfang",
+                        family = "Cat",
+                        level = "10",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Mangeclaw",
+                        family = "Bear",
+                        level = "11",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Thistle Bear",
+                        family = "Bear",
+                        level = "11-12",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Death Flayer",
+                        family = "Scorpid",
+                        level = "11",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Ferocious Grizzled Bear",
+                        family = "Bear",
+                        level = "11-12",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Tide Crawler",
+                        family = "Crab",
+                        level = "12-14",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Elmpaw",
+                        family = "Bear",
+                        level = "12",
+                        zone = "Elwynn Forest",
+                    },
+                    {
+                        creature = "Bjarn",
+                        family = "Bear",
+                        level = "12",
+                        zone = "Dun Morogh",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Strigid Hunter",
+                        family = "Bird of Prey",
+                        level = "8-9",
+                        zone = "Teldrassil",
+                    },
+                    Horde = {
+                        creature = "Encrusted Surf Crawler",
+                        family = "Crab",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 16829,
+                petLevel = 16,
+                trainingCost = 7,
+                sources = {
+                    {
+                        creature = "Black Bear Patriarch",
+                        family = "Bear",
+                        level = "16-17",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Shorecrawler",
+                        family = "Crab",
+                        level = "17-18",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Den Mother",
+                        family = "Bear",
+                        level = "19",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Ghost Saber",
+                        family = "Cat",
+                        level = "19-20",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Clattering Crawler",
+                        family = "Crab",
+                        level = "19-20",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Ol' Sooty",
+                        family = "Bear",
+                        level = "20",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Ashenvale Bear",
+                        family = "Bear",
+                        level = "21-22",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Gray Bear",
+                        family = "Bear",
+                        level = "21-22",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Skittering Crustacean",
+                        family = "Crab",
+                        level = "22-23",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Snapping Crustacean",
+                        family = "Crab",
+                        level = "22-23",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Black Bear Patriarch",
+                        family = "Bear",
+                        level = "16-17",
+                        zone = "Loch Modan",
+                    },
+                    Horde = {
+                        creature = "Clattering Crawler",
+                        family = "Crab",
+                        level = "19-20",
+                        zone = "Ashenvale",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 16830,
+                petLevel = 24,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Barbed Crustacean",
+                        family = "Crab",
+                        level = "25-26",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Elder Ashenvale Bear",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Scorpashi Snapper",
+                        family = "Scorpid",
+                        level = "30-31",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Scorpid Reaver",
+                        family = "Scorpid",
+                        level = "31-32",
+                        zone = "Thousand Needles",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Elder Ashenvale Bear",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Ashenvale",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 16831,
+                petLevel = 32,
+                trainingCost = 13,
+                sources = {
+                    {
+                        creature = "Scorpashi Lasher",
+                        family = "Scorpid",
+                        level = "34-35",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Vile Sting",
+                        family = "Scorpid",
+                        level = "35",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Drywallow Snapper",
+                        family = "Crocolisk",
+                        level = "37-38",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Venomlash Scorpid",
+                        family = "Scorpid",
+                        level = "39-40",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Vile Sting",
+                        family = "Scorpid",
+                        level = "35",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 6,
+                spellID = 16832,
+                petLevel = 40,
+                trainingCost = 17,
+                sources = {
+                    {
+                        creature = "Scorpid Hunter",
+                        family = "Scorpid",
+                        level = "40-41",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Silt Crawler",
+                        family = "Crab",
+                        level = "40-41",
+                        zone = "Swamp of Sorrows",
+                    },
+                    {
+                        creature = "Ironfur Bear",
+                        family = "Bear",
+                        level = "41-42",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "King Bangalash",
+                        family = "Cat",
+                        level = "43",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Monstrous Crawler",
+                        family = "Crab",
+                        level = "43-44",
+                        zone = "Swamp of Sorrows",
+                    },
+                    {
+                        creature = "Old Grizzlegut",
+                        family = "Bear",
+                        level = "43",
+                        zone = "Feralas",
+                    },
+                },
+            },
+            {
+                rank = 7,
+                spellID = 3010,
+                petLevel = 48,
+                trainingCost = 21,
+                sources = {
+                    {
+                        creature = "Ironfur Patriarch",
+                        family = "Bear",
+                        level = "48-49",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Angerclaw Mauler",
+                        family = "Bear",
+                        level = "49-50",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Mongress",
+                        family = "Bear",
+                        level = "50",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Ironbeak Hunter",
+                        family = "Bird of Prey",
+                        level = "50-51",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Olm the Wise",
+                        family = "Bird of Prey",
+                        level = "52",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Shardtooth Bear",
+                        family = "Bear",
+                        level = "53-54",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Clack the Reaver",
+                        family = "Scorpid",
+                        level = "53",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Winterspring Owl",
+                        family = "Bird of Prey",
+                        level = "54-56",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Deathlash Scorpid",
+                        family = "Scorpid",
+                        level = "54-55",
+                        zone = "Burning Steppes",
+                    },
+                    {
+                        creature = "Diseased Grizzly",
+                        family = "Bear",
+                        level = "55-56",
+                        zone = "Western Plaguelands",
+                    },
+                },
+            },
+            {
+                rank = 8,
+                spellID = 3009,
+                petLevel = 56,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Ursius",
+                        family = "Bear",
+                        level = "56",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Winterspring Screecher",
+                        family = "Bird of Prey",
+                        level = "57-59",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Elder Shardtooth",
+                        family = "Bear",
+                        level = "57-58",
+                        zone = "Winterspring",
+                    },
+                },
+            },
+        },
+    },
+    ["cower"] = {
+        name = "Cower",
+        learnedBy = {
+            "Bat",
+            "Bear",
+            "Bird of Prey",
+            "Boar",
+            "Carrion Bird",
+            "Cat",
+            "Core Hound",
+            "Crab",
+            "Crocolisk",
+            "Fox",
+            "Gorilla",
+            "Hyena",
+            "Raptor",
+            "Scorpid",
+            "Spider",
+            "Tallstrider",
+            "Turtle",
+            "Wind Serpent",
+            "Wolf",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1742,
+                petLevel = 5,
+                trainingCost = 8,
+                sources = {
+                    {
+                        creature = "Nightsaber",
+                        family = "Cat",
+                        level = "5-6",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Prideclaw",
+                        family = "Cat",
+                        level = "5",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Juvenile Snow Leopard",
+                        family = "Cat",
+                        level = "5-6",
+                        zone = "Dun Morogh",
+                    },
+                    {
+                        creature = "Greater Duskbat",
+                        family = "Bat",
+                        level = "6-7",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Flatland Cougar",
+                        family = "Cat",
+                        level = "7-8",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Durotar Tiger",
+                        family = "Cat",
+                        level = "7-8",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Elder Plainstrider",
+                        family = "Tallstrider",
+                        level = "8-9",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Shriekling Fledgling",
+                        family = "Bird of Prey",
+                        level = "8-9",
+                        zone = "Zephras Isle",
+                    },
+                    {
+                        creature = "Shal'ma",
+                        family = "Cat",
+                        level = "9",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Mazzranache",
+                        family = "Tallstrider",
+                        level = "9",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Moonstalker Runt",
+                        family = "Cat",
+                        level = "10-11",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Foreststrider Fledgling",
+                        family = "Tallstrider",
+                        level = "11-13",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Fleeting Plainstrider",
+                        family = "Tallstrider",
+                        level = "12-13",
+                        zone = "The Barrens",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Juvenile Snow Leopard",
+                        family = "Cat",
+                        level = "5-6",
+                        zone = "Dun Morogh",
+                    },
+                    Horde = {
+                        creature = "Greater Duskbat",
+                        family = "Bat",
+                        level = "6-7",
+                        zone = "Tirisfal Glades",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1753,
+                petLevel = 15,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Ornery Plainstrider",
+                        family = "Tallstrider",
+                        level = "16-17",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Moonstalker Sire",
+                        family = "Cat",
+                        level = "17-19",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Giant Foreststrider",
+                        family = "Tallstrider",
+                        level = "17-19",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Twilight Runner",
+                        family = "Cat",
+                        level = "23-24",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Starving Mountain Lion",
+                        family = "Cat",
+                        level = "23-24",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Giant Foreststrider",
+                        family = "Tallstrider",
+                        level = "17-19",
+                        zone = "Darkshore",
+                    },
+                    Horde = {
+                        creature = "Ornery Plainstrider",
+                        family = "Tallstrider",
+                        level = "16-17",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1754,
+                petLevel = 25,
+                trainingCost = 12,
+                sources = {
+                    {
+                        creature = "Crag Stalker",
+                        family = "Cat",
+                        level = "25-26",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Feral Mountain Lion",
+                        family = "Cat",
+                        level = "27-28",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Young Stranglethorn Tiger",
+                        family = "Cat",
+                        level = "30-31",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Kraul Bat",
+                        family = "Bat",
+                        level = "30-31",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Young Panther",
+                        family = "Cat",
+                        level = "30-31",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Greater Kraul Bat",
+                        family = "Bat",
+                        level = "32",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Panther",
+                        family = "Cat",
+                        level = "32-33",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Blind Hunter",
+                        family = "Bat",
+                        level = "32",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Crag Stalker",
+                        family = "Cat",
+                        level = "25-26",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1755,
+                petLevel = 35,
+                trainingCost = 14,
+                sources = {
+                    {
+                        creature = "Savannah Patriarch",
+                        family = "Cat",
+                        level = "14-16",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Ridge Stalker",
+                        family = "Cat",
+                        level = "36-37",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Ridge Huntress",
+                        family = "Cat",
+                        level = "38-39",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Shrike Bat",
+                        family = "Bat",
+                        level = "38-39",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                    {
+                        creature = "Crazed Sandstrider",
+                        family = "Tallstrider",
+                        level = "39-40",
+                        zone = "Desolace",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Savannah Patriarch",
+                        family = "Cat",
+                        level = "14-16",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 1756,
+                petLevel = 45,
+                trainingCost = 16,
+                sources = {
+                    {
+                        creature = "Jaguero Stalker",
+                        family = "Cat",
+                        level = "50",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Plaguebat",
+                        family = "Bat",
+                        level = "53-55",
+                        zone = "Eastern Plaguelands",
+                    },
+                    {
+                        creature = "Noxious Plaguebat",
+                        family = "Bat",
+                        level = "54-56",
+                        zone = "Eastern Plaguelands",
+                    },
+                },
+            },
+            {
+                rank = 6,
+                spellID = 16697,
+                petLevel = 55,
+                trainingCost = 18,
+                sources = {
+                    {
+                        creature = "Frostsaber Cub",
+                        family = "Cat",
+                        level = "55-56",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Monstrous Plaguebat",
+                        family = "Bat",
+                        level = "56-58",
+                        zone = "Eastern Plaguelands",
+                    },
+                },
+            },
+        },
+    },
+    ["dash"] = {
+        name = "Dash",
+        learnedBy = {
+            "Bear",
+            "Boar",
+            "Cat",
+            "Crab",
+            "Crocolisk",
+            "Fox",
+            "Gorilla",
+            "Hyena",
+            "Raptor",
+            "Scorpid",
+            "Spider",
+            "Tallstrider",
+            "Turtle",
+            "Wolf",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 23099,
+                petLevel = 30,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Sandstrider",
+                        family = "Tallstrider",
+                        level = "30-31",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Kurzen War Tiger",
+                        family = "Cat",
+                        level = "32-33",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Stranglethorn Tiger",
+                        family = "Cat",
+                        level = "32-33",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Scarlet Tracking Hound",
+                        family = "Hyena",
+                        level = "33-34",
+                        zone = "Scarlet Monastery (Dungeon)",
+                    },
+                    {
+                        creature = "Bonepaw Hyena",
+                        family = "Hyena",
+                        level = "33-35",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Spot",
+                        family = "Wolf",
+                        level = "35",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Crag Coyote",
+                        family = "Wolf",
+                        level = "35-36",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Swamp Jaguar",
+                        family = "Cat",
+                        level = "36-37",
+                        zone = "Swamp of Sorrows",
+                    },
+                    {
+                        creature = "Broken Tooth",
+                        family = "Cat",
+                        level = "37",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Feral Crag Coyote",
+                        family = "Wolf",
+                        level = "37-38",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Magram Bonepaw",
+                        family = "Hyena",
+                        level = "37-38",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Sin'Dall",
+                        family = "Cat",
+                        level = "37",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Crazed Sandstrider",
+                        family = "Tallstrider",
+                        level = "39-40",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Elder Crag Coyote",
+                        family = "Wolf",
+                        level = "39-40",
+                        zone = "Badlands",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 23109,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Bhag'thera",
+                        family = "Cat",
+                        level = "40",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Ridge Stalker Patriarch",
+                        family = "Cat",
+                        level = "40-41",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Longtooth Runner",
+                        family = "Wolf",
+                        level = "40-41",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Ombassa",
+                        family = "Cat",
+                        level = "41",
+                        zone = "Riverglades",
+                    },
+                    {
+                        creature = "Starving Blisterpaw",
+                        family = "Hyena",
+                        level = "41-42",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Old Cliff Jumper",
+                        family = "Wolf",
+                        level = "42",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Elder Shadowmaw Panther",
+                        family = "Cat",
+                        level = "42-43",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Rabid Crag Coyote",
+                        family = "Wolf",
+                        level = "42-43",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Murderous Blisterpaw",
+                        family = "Hyena",
+                        level = "43",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Blisterpaw Hyena",
+                        family = "Hyena",
+                        level = "44-45",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Rabid Blisterpaw",
+                        family = "Hyena",
+                        level = "47-48",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Silvermane Stalker",
+                        family = "Wolf",
+                        level = "47-48",
+                        zone = "The Hinterlands",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 23110,
+                petLevel = 50,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Broodwidow",
+                        family = "Spider",
+                        level = "16",
+                        zone = "Ruins of Lordaeron (Dungeon)",
+                    },
+                    {
+                        creature = "Vilebranch Raiding Wolf",
+                        family = "Wolf",
+                        level = "50-51",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Grunter",
+                        family = "Boar",
+                        level = "50",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Ravage",
+                        family = "Hyena",
+                        level = "51",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Scarshield Worg",
+                        family = "Wolf",
+                        level = "53-54",
+                        zone = "Blackrock Spire (Dungeon)",
+                    },
+                    {
+                        creature = "Blackrock Worg",
+                        family = "Wolf",
+                        level = "54-55",
+                        zone = "Burning Steppes",
+                    },
+                    {
+                        creature = "Bloodaxe Worg",
+                        family = "Wolf",
+                        level = "56-57",
+                        zone = "Blackrock Spire (Dungeon)",
+                    },
+                    {
+                        creature = "Rak'Shiri",
+                        family = "Cat",
+                        level = "57",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Frostsaber Huntress",
+                        family = "Cat",
+                        level = "58-59",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Frostsaber Stalker",
+                        family = "Cat",
+                        level = "59-60",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Zulian Panther",
+                        family = "Cat",
+                        level = "60",
+                        zone = "Zul'Gurub (Raid)",
+                    },
+                },
+            },
+        },
+    },
+    ["demoralizing_screech"] = {
+        name = "Demoralizing Screech",
+        learnedBy = {
+            "Carrion Bird",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 24423,
+                petLevel = 8,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Taloned Swoop",
+                        family = "Carrion Bird",
+                        level = "8-10",
+                        zone = "Mulgore",
+                    },
+                    {
+                        creature = "Young Fleshripper",
+                        family = "Carrion Bird",
+                        level = "10-11",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Greater Fleshripper",
+                        family = "Carrion Bird",
+                        level = "16-17",
+                        zone = "Westfall",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Young Fleshripper",
+                        family = "Carrion Bird",
+                        level = "10-11",
+                        zone = "Westfall",
+                    },
+                    Horde = {
+                        creature = "Taloned Swoop",
+                        family = "Carrion Bird",
+                        level = "8-10",
+                        zone = "Mulgore",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 24577,
+                petLevel = 24,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Salt Flats Vulture",
+                        family = "Carrion Bird",
+                        level = "32-34",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Shrike Bat",
+                        family = "Bat",
+                        level = "38-39",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                    {
+                        creature = "Dread Ripper",
+                        family = "Carrion Bird",
+                        level = "39-40",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Gharrik",
+                        family = "Carrion Bird",
+                        level = "40",
+                        zone = "Badlands",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Salt Flats Vulture",
+                        family = "Carrion Bird",
+                        level = "32-34",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 24578,
+                petLevel = 48,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Ironbeak Owl",
+                        family = "Bird of Prey",
+                        level = "48-49",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Carrion Vulture",
+                        family = "Carrion Bird",
+                        level = "50-52",
+                        zone = "Western Plaguelands",
+                    },
+                    {
+                        creature = "Dark Screecher",
+                        family = "Bat",
+                        level = "50-52",
+                        zone = "Blackrock Depths (Dungeon)",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 24579,
+                petLevel = 56,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Monstrous Plaguebat",
+                        family = "Bat",
+                        level = "56-58",
+                        zone = "Eastern Plaguelands",
+                    },
+                    {
+                        creature = "Winterspring Screecher",
+                        family = "Bird of Prey",
+                        level = "57-59",
+                        zone = "Winterspring",
+                    },
+                },
+            },
+        },
+    },
+    ["dismember"] = {
+        name = "Dismember",
+        learnedBy = {
+            "Crocolisk",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1264758,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Loch Crocolisk",
+                        family = "Crocolisk",
+                        level = "14-15",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Daggerfang",
+                        family = "Crocolisk",
+                        level = "15",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Young Wetlands Crocolisk",
+                        family = "Crocolisk",
+                        level = "21-22",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Wetlands Crocolisk",
+                        family = "Crocolisk",
+                        level = "23-24",
+                        zone = "Wetlands",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Loch Crocolisk",
+                        family = "Crocolisk",
+                        level = "14-15",
+                        zone = "Loch Modan",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1264927,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Marsh Crocolisk",
+                        family = "Crocolisk",
+                        level = "26",
+                        zone = "Excavation Site: Wetlands (Dungeon)",
+                    },
+                    {
+                        creature = "Elder Crocolisk",
+                        family = "Crocolisk",
+                        level = "27",
+                        zone = "Excavation Site: Wetlands (Dungeon)",
+                    },
+                    {
+                        creature = "River Crocolisk",
+                        family = "Crocolisk",
+                        level = "30-31",
+                        zone = "Stranglethorn Vale",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1264929,
+                petLevel = 36,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Drywallow Vicejaw",
+                        family = "Crocolisk",
+                        level = "36-37",
+                        zone = "Dustwallow Marsh",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1264930,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1264933,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["dive"] = {
+        name = "Dive",
+        learnedBy = {
+            "Bat",
+            "Bird of Prey",
+            "Carrion Bird",
+            "Wind Serpent",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 23145,
+                petLevel = 30,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Kraul Bat",
+                        family = "Bat",
+                        level = "30-31",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Young Mesa Buzzard",
+                        family = "Carrion Bird",
+                        level = "31-32",
+                        zone = "Arathi Highlands",
+                    },
+                    {
+                        creature = "Greater Kraul Bat",
+                        family = "Bat",
+                        level = "32",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Blind Hunter",
+                        family = "Bat",
+                        level = "32",
+                        zone = "Razorfen Kraul (Dungeon)",
+                    },
+                    {
+                        creature = "Mesa Buzzard",
+                        family = "Carrion Bird",
+                        level = "34-35",
+                        zone = "Arathi Highlands",
+                    },
+                    {
+                        creature = "Wayward Buzzard",
+                        family = "Carrion Bird",
+                        level = "35-37",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Dread Flyer",
+                        family = "Carrion Bird",
+                        level = "36-37",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Shrike Bat",
+                        family = "Bat",
+                        level = "38-39",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Young Mesa Buzzard",
+                        family = "Carrion Bird",
+                        level = "31-32",
+                        zone = "Arathi Highlands",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 23147,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Vale Screecher",
+                        family = "Wind Serpent",
+                        level = "41-43",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Roc",
+                        family = "Carrion Bird",
+                        level = "42-43",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Fire Roc",
+                        family = "Carrion Bird",
+                        level = "43-45",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Rogue Vale Screecher",
+                        family = "Wind Serpent",
+                        level = "44-46",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Greater Firebird",
+                        family = "Carrion Bird",
+                        level = "46",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Searing Roc",
+                        family = "Carrion Bird",
+                        level = "47-49",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Ironbeak Owl",
+                        family = "Bird of Prey",
+                        level = "48-49",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Arash-ethis",
+                        family = "Wind Serpent",
+                        level = "49",
+                        zone = "Feralas",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 23148,
+                petLevel = 50,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Carrion Vulture",
+                        family = "Carrion Bird",
+                        level = "50-52",
+                        zone = "Western Plaguelands",
+                    },
+                    {
+                        creature = "Ironbeak Hunter",
+                        family = "Bird of Prey",
+                        level = "50-51",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Dark Screecher",
+                        family = "Bat",
+                        level = "50-52",
+                        zone = "Blackrock Depths (Dungeon)",
+                    },
+                    {
+                        creature = "Spawn of Hakkar",
+                        family = "Wind Serpent",
+                        level = "51",
+                        zone = "The Temple of Atal'Hakkar (Dungeon)",
+                    },
+                    {
+                        creature = "Spiteflayer",
+                        family = "Carrion Bird",
+                        level = "52",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Olm the Wise",
+                        family = "Bird of Prey",
+                        level = "52",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Ironbeak Screecher",
+                        family = "Bird of Prey",
+                        level = "52-53",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Plaguebat",
+                        family = "Bat",
+                        level = "53-55",
+                        zone = "Eastern Plaguelands",
+                    },
+                    {
+                        creature = "Winterspring Owl",
+                        family = "Bird of Prey",
+                        level = "54-56",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Zaricotl",
+                        family = "Carrion Bird",
+                        level = "55",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Winterspring Screecher",
+                        family = "Bird of Prey",
+                        level = "57-59",
+                        zone = "Winterspring",
+                    },
+                    {
+                        creature = "Vale Screamer",
+                        family = "Wind Serpent",
+                        level = "60",
+                        zone = "Feralas",
+                    },
+                },
+            },
+        },
+    },
+    ["dust_cloud"] = {
+        name = "Dust Cloud",
+        learnedBy = {
+            "Tallstrider",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1265899,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Fleeting Plainstrider",
+                        family = "Tallstrider",
+                        level = "12-13",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Foreststrider",
+                        family = "Tallstrider",
+                        level = "14-16",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Strider Clutchmother",
+                        family = "Tallstrider",
+                        level = "20",
+                        zone = "Darkshore",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Foreststrider",
+                        family = "Tallstrider",
+                        level = "14-16",
+                        zone = "Darkshore",
+                    },
+                    Horde = {
+                        creature = "Fleeting Plainstrider",
+                        family = "Tallstrider",
+                        level = "12-13",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1265901,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Sandstrider",
+                        family = "Tallstrider",
+                        level = "30-31",
+                        zone = "Desolace",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1265902,
+                petLevel = 36,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Crazed Sandstrider",
+                        family = "Tallstrider",
+                        level = "39-40",
+                        zone = "Desolace",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1265903,
+                petLevel = 48,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Moonstrider",
+                        family = "Tallstrider",
+                        level = "56-57",
+                        zone = "Moonglade",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 1265904,
+                petLevel = 60,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Giant Moonstrider",
+                        family = "Tallstrider",
+                        level = "60",
+                        zone = "Moonglade",
+                    },
+                },
+            },
+        },
+    },
+    ["furious_howl"] = {
+        name = "Furious Howl",
+        learnedBy = {
+            "Wolf",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 24604,
+                petLevel = 10,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Worg",
+                        family = "Wolf",
+                        level = "10-11",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Coyote Packleader",
+                        family = "Wolf",
+                        level = "11-12",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Coldrasp",
+                        family = "Wolf",
+                        level = "12",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Mist Howler",
+                        family = "Wolf",
+                        level = "22",
+                        zone = "Ashenvale",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Coyote Packleader",
+                        family = "Wolf",
+                        level = "11-12",
+                        zone = "Westfall",
+                    },
+                    Horde = {
+                        creature = "Worg",
+                        family = "Wolf",
+                        level = "10-11",
+                        zone = "Silverpine Forest",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 24605,
+                petLevel = 24,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Black Ravager Mastiff",
+                        family = "Wolf",
+                        level = "25-26",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Ghostpaw Alpha",
+                        family = "Wolf",
+                        level = "27-28",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Elder Crag Coyote",
+                        family = "Wolf",
+                        level = "39-40",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Longtooth Howler",
+                        family = "Wolf",
+                        level = "43-44",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Silvermane Howler",
+                        family = "Wolf",
+                        level = "45-46",
+                        zone = "The Hinterlands",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Black Ravager Mastiff",
+                        family = "Wolf",
+                        level = "25-26",
+                        zone = "Duskwood",
+                    },
+                    Horde = {
+                        creature = "Ghostpaw Alpha",
+                        family = "Wolf",
+                        level = "27-28",
+                        zone = "Ashenvale",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 24603,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Longtooth Runner",
+                        family = "Wolf",
+                        level = "40-41",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Snarler",
+                        family = "Wolf",
+                        level = "42",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Silvermane Wolf",
+                        family = "Wolf",
+                        level = "43-44",
+                        zone = "The Hinterlands",
+                    },
+                    {
+                        creature = "Felpaw Wolf",
+                        family = "Wolf",
+                        level = "47-48",
+                        zone = "Felwood",
+                    },
+                    {
+                        creature = "Death Howl",
+                        family = "Wolf",
+                        level = "49",
+                        zone = "Felwood",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 24597,
+                petLevel = 56,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Bloodaxe Worg",
+                        family = "Wolf",
+                        level = "56-57",
+                        zone = "Blackrock Spire (Dungeon)",
+                    },
+                },
+            },
+        },
+    },
+    ["lightning_breath"] = {
+        name = "Lightning Breath",
+        learnedBy = {
+            "Wind Serpent",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 24844,
+                petLevel = 1,
+                trainingCost = 1,
+                noKnownSource = true,
+            },
+            {
+                rank = 2,
+                spellID = 25008,
+                petLevel = 12,
+                trainingCost = 5,
+                sources = {
+                    {
+                        creature = "Deviate Coiler",
+                        family = "Wind Serpent",
+                        level = "15-16",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Deviate Stinglash",
+                        family = "Wind Serpent",
+                        level = "16-17",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Thunderhawk Hatchling",
+                        family = "Wind Serpent",
+                        level = "18-20",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Deviate Venomwing",
+                        family = "Wind Serpent",
+                        level = "20-21",
+                        zone = "Wailing Caverns (Dungeon)",
+                    },
+                    {
+                        creature = "Thunderhawk Cloudscraper",
+                        family = "Wind Serpent",
+                        level = "20-22",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Deviate Dreadfang",
+                        family = "Wind Serpent",
+                        level = "20-21",
+                        zone = "Wailing Caverns (Dungeon)",
+                    },
+                    {
+                        creature = "Greater Thunderhawk",
+                        family = "Wind Serpent",
+                        level = "23-24",
+                        zone = "The Barrens",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Deviate Coiler",
+                        family = "Wind Serpent",
+                        level = "15-16",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 25009,
+                petLevel = 24,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Washte Pawne",
+                        family = "Wind Serpent",
+                        level = "25",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Cloud Serpent",
+                        family = "Wind Serpent",
+                        level = "25-26",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Venomous Cloud Serpent",
+                        family = "Wind Serpent",
+                        level = "26-28",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Elder Cloud Serpent",
+                        family = "Wind Serpent",
+                        level = "27-29",
+                        zone = "Thousand Needles",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Cloud Serpent",
+                        family = "Wind Serpent",
+                        level = "25-26",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 25010,
+                petLevel = 36,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Vale Screecher",
+                        family = "Wind Serpent",
+                        level = "41-43",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Rogue Vale Screecher",
+                        family = "Wind Serpent",
+                        level = "44-46",
+                        zone = "Feralas",
+                    },
+                },
+            },
+            {
+                rank = 5,
+                spellID = 25011,
+                petLevel = 48,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Hakkari Frostwing",
+                        family = "Wind Serpent",
+                        level = "49-50",
+                        zone = "The Temple of Atal'Hakkar (Dungeon)",
+                    },
+                    {
+                        creature = "Arash-ethis",
+                        family = "Wind Serpent",
+                        level = "49",
+                        zone = "Feralas",
+                    },
+                    {
+                        creature = "Hakkari Sapper",
+                        family = "Wind Serpent",
+                        level = "49-50",
+                        zone = "The Temple of Atal'Hakkar (Dungeon)",
+                    },
+                    {
+                        creature = "Spawn of Hakkar",
+                        family = "Wind Serpent",
+                        level = "51",
+                        zone = "The Temple of Atal'Hakkar (Dungeon)",
+                    },
+                },
+            },
+            {
+                rank = 6,
+                spellID = 25012,
+                petLevel = 60,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Vale Screamer",
+                        family = "Wind Serpent",
+                        level = "60",
+                        zone = "Feralas",
+                    },
+                },
+            },
+        },
+    },
+    ["mine"] = {
+        name = "Mine!",
+        learnedBy = {
+            "Bird of Prey",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1265054,
+                petLevel = 10,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Nightscreech",
+                        family = "Bird of Prey",
+                        level = "10",
+                        zone = "Teldrassil",
+                    },
+                    {
+                        creature = "Child of Jai'vhanel",
+                        family = "Bird of Prey",
+                        level = "11-12",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Jai'vhanel",
+                        family = "Bird of Prey",
+                        level = "12",
+                        zone = "Darkshore",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Nightscreech",
+                        family = "Bird of Prey",
+                        level = "10",
+                        zone = "Teldrassil",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1265055,
+                petLevel = 20,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 3,
+                spellID = 1265056,
+                petLevel = 30,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Marsh Owl",
+                        family = "Bird of Prey",
+                        level = "34-36",
+                        zone = "Alterac Mountains",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1265057,
+                petLevel = 40,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1265058,
+                petLevel = 50,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["pinch"] = {
+        name = "Pinch",
+        learnedBy = {
+            "Crab",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1264735,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Tide Crawler",
+                        family = "Crab",
+                        level = "12-14",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Sand Crawler",
+                        family = "Crab",
+                        level = "13-14",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Reef Crawler",
+                        family = "Crab",
+                        level = "15-17",
+                        zone = "Darkshore",
+                    },
+                    {
+                        creature = "Shorecrawler",
+                        family = "Crab",
+                        level = "17-18",
+                        zone = "Westfall",
+                    },
+                    {
+                        creature = "Raging Reef Crawler",
+                        family = "Crab",
+                        level = "20-21",
+                        zone = "Darkshore; Ashenvale",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Tide Crawler",
+                        family = "Crab",
+                        level = "12-14",
+                        zone = "Darkshore",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1264736,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Barbed Crustacean",
+                        family = "Crab",
+                        level = "25-26",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Enraged Reef Crawler",
+                        family = "Crab",
+                        level = "30-32",
+                        zone = "Desolace",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1264739,
+                petLevel = 36,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 4,
+                spellID = 1264741,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1264742,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["prowl"] = {
+        name = "Prowl",
+        learnedBy = {
+            "Cat",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 24450,
+                petLevel = 30,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Mountain Lion",
+                        family = "Cat",
+                        level = "32-33",
+                        zone = "Alterac Mountains",
+                    },
+                    {
+                        creature = "Ridge Stalker",
+                        family = "Cat",
+                        level = "36-37",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Shadowmaw Panther",
+                        family = "Cat",
+                        level = "37-38",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Shadow Panther",
+                        family = "Cat",
+                        level = "39-40",
+                        zone = "Swamp of Sorrows",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 24452,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Ridge Stalker Patriarch",
+                        family = "Cat",
+                        level = "40-41",
+                        zone = "Badlands",
+                    },
+                    {
+                        creature = "Elder Shadowmaw Panther",
+                        family = "Cat",
+                        level = "42-43",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "King Bangalash",
+                        family = "Cat",
+                        level = "43",
+                        zone = "Stranglethorn Vale",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 24453,
+                petLevel = 50,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Jaguero Stalker",
+                        family = "Cat",
+                        level = "50",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Frostsaber Stalker",
+                        family = "Cat",
+                        level = "59-60",
+                        zone = "Winterspring",
+                    },
+                },
+            },
+        },
+    },
+    ["savage_rend"] = {
+        name = "Savage Rend",
+        learnedBy = {
+            "Raptor",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1265065,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Sunscale Screecher",
+                        family = "Raptor",
+                        level = "13-15",
+                        zone = "The Barrens",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Sunscale Screecher",
+                        family = "Raptor",
+                        level = "13-15",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1265066,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Highland Raptor",
+                        family = "Raptor",
+                        level = "23-24",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Mottled Screecher",
+                        family = "Raptor",
+                        level = "24-25",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Highland Lashtail",
+                        family = "Raptor",
+                        level = "24-25",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Mottled Scytheclaw",
+                        family = "Raptor",
+                        level = "25-26",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Highland Scytheclaw",
+                        family = "Raptor",
+                        level = "25-26",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Mottled Razormaw",
+                        family = "Raptor",
+                        level = "26-27",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Thicket Lurker",
+                        family = "Raptor",
+                        level = "27",
+                        zone = "Excavation Site: Wetlands (Dungeon)",
+                    },
+                    {
+                        creature = "Highland Razormaw",
+                        family = "Raptor",
+                        level = "27-28",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Elder Razormaw",
+                        family = "Raptor",
+                        level = "29",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Young Stranglethorn Raptor",
+                        family = "Raptor",
+                        level = "30-31",
+                        zone = "Stranglethorn Vale",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Highland Raptor",
+                        family = "Raptor",
+                        level = "23-24",
+                        zone = "Wetlands",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1265067,
+                petLevel = 36,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Highland Fleshstalker",
+                        family = "Raptor",
+                        level = "36-37",
+                        zone = "Arathi Highlands",
+                    },
+                    {
+                        creature = "Bloodfen Screecher",
+                        family = "Raptor",
+                        level = "36-37",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Bloodfen Scytheclaw",
+                        family = "Raptor",
+                        level = "37-38",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Bloodfen Razormaw",
+                        family = "Raptor",
+                        level = "39-40",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Bloodfen Lashtail",
+                        family = "Raptor",
+                        level = "40-41",
+                        zone = "Dustwallow Marsh",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Highland Fleshstalker",
+                        family = "Raptor",
+                        level = "36-37",
+                        zone = "Arathi Highlands",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1265068,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1265069,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["scorpid_poison"] = {
+        name = "Scorpid Poison",
+        learnedBy = {
+            "Scorpid",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 24640,
+                petLevel = 8,
+                trainingCost = 10,
+                sources = {
+                    {
+                        creature = "Venomtail Scorpid",
+                        family = "Scorpid",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Corrupted Scorpid",
+                        family = "Scorpid",
+                        level = "10-11",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Death Flayer",
+                        family = "Scorpid",
+                        level = "11",
+                        zone = "Durotar",
+                    },
+                    {
+                        creature = "Silithid Creeper",
+                        family = "Scorpid",
+                        level = "20-21",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Sillithid Swarmer",
+                        family = "Scorpid",
+                        level = "21-22",
+                        zone = "The Barrens",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Venomtail Scorpid",
+                        family = "Scorpid",
+                        level = "9-10",
+                        zone = "Durotar",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 24583,
+                petLevel = 24,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Scorpashi Snapper",
+                        family = "Scorpid",
+                        level = "30-31",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Scorpid Reaver",
+                        family = "Scorpid",
+                        level = "31-32",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Scorpid Terror",
+                        family = "Scorpid",
+                        level = "33-34",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Scorpashi Lasher",
+                        family = "Scorpid",
+                        level = "34-35",
+                        zone = "Desolace",
+                    },
+                    {
+                        creature = "Vile Sting",
+                        family = "Scorpid",
+                        level = "35",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Cleft Scorpid",
+                        family = "Scorpid",
+                        level = "35-36",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                    {
+                        creature = "Scorpashi Venomlash",
+                        family = "Scorpid",
+                        level = "38-39",
+                        zone = "Desolace",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Scorpid Reaver",
+                        family = "Scorpid",
+                        level = "31-32",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 24586,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Scorpid Hunter",
+                        family = "Scorpid",
+                        level = "40-41",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Deadly Cleft Scorpid",
+                        family = "Scorpid",
+                        level = "42-43",
+                        zone = "Uldaman (Dungeon)",
+                    },
+                    {
+                        creature = "Scorpid Tail Lasher",
+                        family = "Scorpid",
+                        level = "43-44",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Scorpid Duneburrower",
+                        family = "Scorpid",
+                        level = "46-47",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Scorpid Dunestalker",
+                        family = "Scorpid",
+                        level = "46-47",
+                        zone = "Tanaris",
+                    },
+                    {
+                        creature = "Scorpok Stinger",
+                        family = "Scorpid",
+                        level = "50-51",
+                        zone = "Blasted Lands",
+                    },
+                    {
+                        creature = "Deep Stinger",
+                        family = "Scorpid",
+                        level = "50-52",
+                        zone = "Blackrock Depths (Dungeon)",
+                    },
+                    {
+                        creature = "Venomtip Scorpid",
+                        family = "Scorpid",
+                        level = "52-53",
+                        zone = "Burning Steppes",
+                    },
+                    {
+                        creature = "Deathlash Scorpid",
+                        family = "Scorpid",
+                        level = "54-55",
+                        zone = "Burning Steppes",
+                    },
+                    {
+                        creature = "Stonelash Scorpid",
+                        family = "Scorpid",
+                        level = "54-55",
+                        zone = "Silithus",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 24587,
+                petLevel = 56,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Krellack",
+                        family = "Scorpid",
+                        level = "56",
+                        zone = "Silithus",
+                    },
+                    {
+                        creature = "Firetail Scorpid",
+                        family = "Scorpid",
+                        level = "56-57",
+                        zone = "Burning Steppes",
+                    },
+                    {
+                        creature = "Stonelash Pincer",
+                        family = "Scorpid",
+                        level = "56-57",
+                        zone = "Silithus",
+                    },
+                    {
+                        creature = "Stonelash Flayer",
+                        family = "Scorpid",
+                        level = "58-59",
+                        zone = "Silithus",
+                    },
+                },
+            },
+        },
+    },
+    ["shell_shield"] = {
+        name = "Shell Shield",
+        learnedBy = {
+            "Turtle",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 26064,
+                petLevel = 20,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Kresh",
+                        family = "Turtle",
+                        level = "20",
+                        zone = "Wailing Caverns (Dungeon)",
+                    },
+                    {
+                        creature = "Aku'mai Fisher",
+                        family = "Turtle",
+                        level = "23-24",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Ghamoo-ra",
+                        family = "Turtle",
+                        level = "25",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Aku'mai Snapjaw",
+                        family = "Crab",
+                        level = "26-27",
+                        zone = "Blackfathom Deeps (Dungeon)",
+                    },
+                    {
+                        creature = "Snapjaw",
+                        family = "Turtle",
+                        level = "30-31",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Cranky Benj",
+                        family = "Turtle",
+                        level = "32",
+                        zone = "Alterac Mountains",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Snapjaw",
+                        family = "Turtle",
+                        level = "30-31",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+            },
+        },
+    },
+    ["sonic_blast"] = {
+        name = "Sonic Blast",
+        learnedBy = {
+            "Bat",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1264478,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Foothills Duskbat",
+                        family = "Bat",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Blood Seeker",
+                        family = "Bat",
+                        level = "23-24",
+                        zone = "Shadowfang Keep (Dungeon)",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Foothills Duskbat",
+                        family = "Bat",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1264479,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Ressan the Needler",
+                        family = "Bat",
+                        level = "12",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Bloodwing Bat",
+                        family = "Bat",
+                        level = "25-26",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Ressan the Needler",
+                        family = "Bat",
+                        level = "12",
+                        zone = "Tirisfal Glades",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1264480,
+                petLevel = 36,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 4,
+                spellID = 1264481,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1264482,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["swipe"] = {
+        name = "Swipe",
+        learnedBy = {
+            "Bear",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1264494,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Giant Grizzled Bear",
+                        family = "Bear",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Grizzled Black Bear",
+                        family = "Bear",
+                        level = "13-14",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Mystmane",
+                        family = "Bear",
+                        level = "13",
+                        zone = "Zephras Isle",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Grizzled Black Bear",
+                        family = "Bear",
+                        level = "13-14",
+                        zone = "Loch Modan",
+                    },
+                    Horde = {
+                        creature = "Giant Grizzled Bear",
+                        family = "Bear",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1264497,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Elder Gray Bear",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Maddened Rotclaw",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Wetlands",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Maddened Rotclaw",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Wetlands",
+                    },
+                    Horde = {
+                        creature = "Elder Gray Bear",
+                        family = "Bear",
+                        level = "25-26",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1264498,
+                petLevel = 36,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 4,
+                spellID = 1264501,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1264502,
+                petLevel = 60,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Ursius",
+                        family = "Bear",
+                        level = "56",
+                        zone = "Winterspring",
+                    },
+                },
+            },
+        },
+    },
+    ["tendon_rip"] = {
+        name = "Tendon Rip",
+        learnedBy = {
+            "Hyena",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1265038,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Kolkar Packhound",
+                        family = "Hyena",
+                        level = "13",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Hecklefang Hyena",
+                        family = "Hyena",
+                        level = "15-16",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Hecklefang Snarler",
+                        family = "Hyena",
+                        level = "18-19",
+                        zone = "The Barrens",
+                    },
+                    {
+                        creature = "Hecklefang Stalker",
+                        family = "Hyena",
+                        level = "22-23",
+                        zone = "The Barrens",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Kolkar Packhound",
+                        family = "Hyena",
+                        level = "13",
+                        zone = "The Barrens",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1265039,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Pesterhide Hyena",
+                        family = "Hyena",
+                        level = "26-27",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Pesterhide Snarler",
+                        family = "Hyena",
+                        level = "28-29",
+                        zone = "Thousand Needles",
+                    },
+                    {
+                        creature = "Steelsnap",
+                        family = "Hyena",
+                        level = "30",
+                        zone = "Thousand Needles",
+                    },
+                },
+                recommendedSources = {
+                    Horde = {
+                        creature = "Pesterhide Hyena",
+                        family = "Hyena",
+                        level = "26-27",
+                        zone = "Thousand Needles",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1265040,
+                petLevel = 36,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Rabid Bonepaw",
+                        family = "Hyena",
+                        level = "36-38",
+                        zone = "Desolace",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1265041,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1265042,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["thunderstomp"] = {
+        name = "Thunderstomp",
+        learnedBy = {
+            "Gorilla",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 26090,
+                petLevel = 30,
+                trainingCost = 15,
+                sources = {
+                    {
+                        creature = "Mistvale Gorilla",
+                        family = "Gorilla",
+                        level = "32-33",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Jungle Thunderer",
+                        family = "Gorilla",
+                        level = "37-38",
+                        zone = "Stranglethorn Vale",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 26187,
+                petLevel = 40,
+                trainingCost = 20,
+                sources = {
+                    {
+                        creature = "Elder Mistvale Gorilla",
+                        family = "Gorilla",
+                        level = "40-41",
+                        zone = "Stranglethorn Vale",
+                    },
+                    {
+                        creature = "Groddoc Thunderer",
+                        family = "Gorilla",
+                        level = "49-50",
+                        zone = "Feralas",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 26188,
+                petLevel = 50,
+                trainingCost = 25,
+                sources = {
+                    {
+                        creature = "Un'Goro Thunderer",
+                        family = "Gorilla",
+                        level = "52-53",
+                        zone = "Un'Goro Crater",
+                    },
+                    {
+                        creature = "U'cha",
+                        family = "Gorilla",
+                        level = "55",
+                        zone = "Un'Goro Crater",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1264455,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+    ["tricksters_dance"] = {
+        name = "Trickster's Dance",
+        learnedBy = {
+            "Fox",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1310612,
+                petLevel = 20,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Gray Fox",
+                        family = "Fox",
+                        level = "22-23",
+                        zone = "Duskwood",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Gray Fox",
+                        family = "Fox",
+                        level = "22-23",
+                        zone = "Duskwood",
+                    },
+                },
+            },
+        },
+    },
+    ["web"] = {
+        name = "Web",
+        learnedBy = {
+            "Spider",
+        },
+        ranks = {
+            {
+                rank = 1,
+                spellID = 1265843,
+                petLevel = 12,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Moss Stalker",
+                        family = "Spider",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Mist Creeper",
+                        family = "Spider",
+                        level = "13-14",
+                        zone = "Silverpine Forest",
+                    },
+                    {
+                        creature = "Sri'Skulk",
+                        family = "Spider",
+                        level = "13",
+                        zone = "Tirisfal Glades",
+                    },
+                    {
+                        creature = "Cliff Lurker",
+                        family = "Spider",
+                        level = "13-14",
+                        zone = "Loch Modan",
+                    },
+                    {
+                        creature = "Deepmoss Hatchling",
+                        family = "Spider",
+                        level = "14",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Deep Widow",
+                        family = "Spider",
+                        level = "15-16",
+                        zone = "Ruins of Lordaeron (Dungeon)",
+                    },
+                    {
+                        creature = "Spider",
+                        family = "Spider",
+                        level = "15-16",
+                        zone = "Ruins of Lordaeron (Dungeon)",
+                    },
+                    {
+                        creature = "Deepmoss Venomspitter",
+                        family = "Spider",
+                        level = "17-18",
+                        zone = "Stonetalon Mountains",
+                    },
+                    {
+                        creature = "Pygmy Venom Web Spider",
+                        family = "Spider",
+                        level = "18-19",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Venom Web Spider",
+                        family = "Spider",
+                        level = "19-20",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Wildthorn Stalker",
+                        family = "Spider",
+                        level = "20-21",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Cave Stalker",
+                        family = "Spider",
+                        level = "21-22",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Leech Stalker",
+                        family = "Spider",
+                        level = "21-22",
+                        zone = "Wetlands",
+                    },
+                    {
+                        creature = "Deepmoss Matriarch",
+                        family = "Spider",
+                        level = "22",
+                        zone = "Stonetalon Mountains",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Cliff Lurker",
+                        family = "Spider",
+                        level = "13-14",
+                        zone = "Loch Modan",
+                    },
+                    Horde = {
+                        creature = "Moss Stalker",
+                        family = "Spider",
+                        level = "12-13",
+                        zone = "Silverpine Forest",
+                    },
+                },
+            },
+            {
+                rank = 2,
+                spellID = 1265878,
+                petLevel = 24,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Carrion Recluse",
+                        family = "Spider",
+                        level = "21-22",
+                        zone = "Duskwood",
+                    },
+                    {
+                        creature = "Wildthorn Venomspitter",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Ashenvale",
+                    },
+                    {
+                        creature = "Giant Moss Creeper",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Hillsbrad Foothills",
+                    },
+                    {
+                        creature = "Black Widow Hatchling",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Duskwood",
+                    },
+                },
+                recommendedSources = {
+                    Alliance = {
+                        creature = "Carrion Recluse",
+                        family = "Spider",
+                        level = "21-22",
+                        zone = "Duskwood",
+                    },
+                    Horde = {
+                        creature = "Giant Moss Creeper",
+                        family = "Spider",
+                        level = "24-25",
+                        zone = "Hillsbrad Foothills",
+                    },
+                },
+            },
+            {
+                rank = 3,
+                spellID = 1265880,
+                petLevel = 36,
+                trainingCost = 0,
+                sources = {
+                    {
+                        creature = "Darkmist Recluse",
+                        family = "Spider",
+                        level = "36-37",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Darkmist Lurker",
+                        family = "Spider",
+                        level = "37-38",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Darkfang Venomspitter",
+                        family = "Spider",
+                        level = "37-38",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Darkmist Silkspinner",
+                        family = "Spider",
+                        level = "38-39",
+                        zone = "Dustwallow Marsh",
+                    },
+                    {
+                        creature = "Giant Darkfang Spider",
+                        family = "Spider",
+                        level = "40-41",
+                        zone = "Dustwallow Marsh",
+                    },
+                },
+            },
+            {
+                rank = 4,
+                spellID = 1265881,
+                petLevel = 48,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+            {
+                rank = 5,
+                spellID = 1265883,
+                petLevel = 60,
+                trainingCost = 0,
+                noKnownSource = true,
+            },
+        },
+    },
+}
+
+-- Reverse lookup: spell ID -> ability and rank data.
+BeastCare.AbilityBySpellID = {}
+
+-- Family lookup: singular UnitCreatureFamily value -> relevant ability keys.
+BeastCare.AbilityKeysByFamily = {}
+
+for abilityKey, ability in pairs(BeastCare.Abilities) do
+    for _, rank in ipairs(ability.ranks) do
+        BeastCare.AbilityBySpellID[rank.spellID] = {
+            key = abilityKey,
+            name = ability.name,
+            rank = rank.rank,
+            data = rank,
+        }
+    end
+
+    for _, family in ipairs(ability.learnedBy) do
+        BeastCare.AbilityKeysByFamily[family] =
+            BeastCare.AbilityKeysByFamily[family] or {}
+        table.insert(BeastCare.AbilityKeysByFamily[family], abilityKey)
+    end
+end
+
+for _, abilityKeys in pairs(BeastCare.AbilityKeysByFamily) do
+    table.sort(abilityKeys)
+end
+
+function BeastCare.GetAbilityWowheadURL(spellID)
+    if type(spellID) ~= "number" then
+        return nil
+    end
+
+    return "https://www.wowhead.com/forever/spell=" .. spellID
+end
+
+-- Lava Breath is intentionally omitted for now: its ranks have no
+-- confirmed spell IDs or known tame sources in the current research.

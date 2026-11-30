@@ -1,5 +1,3 @@
-BeastCare = BeastCare or {}
-
 local ADDON_NAME = "BeastCare"
 local ADDON_AUTHOR = "ThuraNL (PalletjeNL)"
 
@@ -48,71 +46,25 @@ local function FormatNumber(number)
     return BreakUpLargeNumbers(number or 0)
 end
 
--- Shared compatibility functions.
--- WoW Forever functions come from BeastCare_Forever.lua.
--- Classic Era and TBC Anniversary use their original APIs.
-
-local function GetCurrentPetHappiness()
-    if BeastCare and type(BeastCare.GetPetHappiness) == "function" then
-        return BeastCare.GetPetHappiness()
+-- WoW Forever exposes pet status APIs through C_PetInfo.
+local function GetPetInfoResults(apiName)
+    if not C_PetInfo or type(C_PetInfo[apiName]) ~= "function" then
+        return nil
     end
 
-    if type(GetPetHappiness) == "function" then
-        return GetPetHappiness()
+    local results = { pcall(C_PetInfo[apiName]) }
+    if not results[1] then
+        return nil
     end
 
-    return nil
-end
-
-local function GetCurrentPetLoyalty()
-    if BeastCare and type(BeastCare.GetPetLoyalty) == "function" then
-        return BeastCare.GetPetLoyalty()
-    end
-
-    if type(GetPetLoyalty) == "function" then
-        return GetPetLoyalty()
-    end
-
-    return nil
-end
-
-local function GetCurrentPetFoodTypes()
-    if BeastCare and type(BeastCare.GetPetFoodTypes) == "function" then
-        return BeastCare.GetPetFoodTypes()
-    end
-
-    if type(GetPetFoodTypes) == "function" then
-        return GetPetFoodTypes()
-    end
-
-    return nil
-end
-
-local function GetCurrentPetTrainingPoints()
-    if BeastCare and type(BeastCare.GetPetTrainingPoints) == "function" then
-        return BeastCare.GetPetTrainingPoints()
-    end
-
-    if type(GetPetTrainingPoints) == "function" then
-        local totalTrainingPoints, spentTrainingPoints = GetPetTrainingPoints()
-
-        if totalTrainingPoints and spentTrainingPoints then
-            return totalTrainingPoints - spentTrainingPoints, spentTrainingPoints
-        end
-    end
-
-    return nil, nil
-end
-
-local function IsWoWForeverPetAPI()
-    return BeastCare
-        and type(BeastCare.GetPetHappiness) == "function"
+    table.remove(results, 1)
+    return results
 end
 
 local function GetHappinessText()
-    local happiness = GetCurrentPetHappiness()
-
-    if not happiness then
+    local values = GetPetInfoResults("GetPetHappiness")
+    local happiness = values and values[1]
+    if type(happiness) ~= "number" then
         return "Unavailable"
     end
 
@@ -125,39 +77,49 @@ local function GetHappinessText()
     return happinessLabels[happiness] or "Unknown"
 end
 
-local function GetLoyaltyInfo()
-    local loyaltyText = GetCurrentPetLoyalty()
-
-    if not loyaltyText or loyaltyText == "" then
-        return nil, nil
+local function GetPetLoyaltyText()
+    local values = GetPetInfoResults("GetPetLoyalty")
+    local text = values and values[1]
+    if type(text) == "string" and text ~= "" then
+        return text
     end
 
-    -- WoW Forever returns only the current title, for example "Rebellious".
-    if IsWoWForeverPetAPI() then
-        return nil, loyaltyText
+    -- Compatibility fallback if this client exposes only the legacy function.
+    if type(GetPetLoyalty) == "function" then
+        local success, legacyText = pcall(GetPetLoyalty)
+        if success and type(legacyText) == "string" and legacyText ~= "" then
+            return legacyText
+        end
+    end
+    return nil
+end
+
+local function GetLoyaltyInfo()
+    local loyaltyText = GetPetLoyaltyText()
+    if not loyaltyText then
+        return nil, nil
     end
 
     local loyaltyLevel, loyaltyName = string.match(
         loyaltyText,
         "%(Loyalty Level (%d+)%)%s*(.+)"
     )
+    if not loyaltyLevel then
+        loyaltyLevel, loyaltyName = string.match(
+            loyaltyText,
+            "[Ll]evel%s*(%d+)%s*[-:]?%s*(.*)"
+        )
+    end
 
-    return tonumber(loyaltyLevel), loyaltyName
+    loyaltyLevel = tonumber(loyaltyLevel)
+    if loyaltyName == "" then
+        loyaltyName = nil
+    end
+    return loyaltyLevel, loyaltyName
 end
 
 local function GetLoyaltyText()
-    local loyaltyLevel, loyaltyName = GetLoyaltyInfo()
-
-    if not loyaltyName then
-        return "Unknown"
-    end
-
-    -- WoW Forever does not expose the numerical loyalty level.
-    if not loyaltyLevel then
-        return loyaltyName
-    end
-
-    return string.format("Level %d - %s", loyaltyLevel, loyaltyName)
+    return GetPetLoyaltyText() or "Unavailable"
 end
 
 local function GetPetFamily()
@@ -173,36 +135,14 @@ local function GetPetFoodTypesText()
         return "Unknown"
     end
 
-    local results = { pcall(GetCurrentPetFoodTypes) }
-
-    if not results[1] then
+    local values = GetPetInfoResults("GetPetFoodTypes")
+    local returnedFoodTypes = values and values[1]
+    if type(returnedFoodTypes) ~= "table" then
         return "Unavailable"
     end
 
-    local foodTypes = results[2]
-
-    if type(foodTypes) == "table" then
-        local validFoodTypes = {}
-
-        for _, foodType in pairs(foodTypes) do
-            if type(foodType) == "string" and foodType ~= "" then
-                table.insert(validFoodTypes, foodType)
-            end
-        end
-
-        if #validFoodTypes == 0 then
-            return "Unknown"
-        end
-
-        return table.concat(validFoodTypes, ", ")
-    end
-
-    -- Classic/TBC returns multiple strings instead of a table.
     local validFoodTypes = {}
-
-    for index = 2, #results do
-        local foodType = results[index]
-
+    for _, foodType in pairs(returnedFoodTypes) do
         if type(foodType) == "string" and foodType ~= "" then
             table.insert(validFoodTypes, foodType)
         end
@@ -231,6 +171,9 @@ local function PrintHelpLine(command, description)
     ))
 end
 
+local ShowAbilityReport
+local ShowStatusReport
+
 local function ShowPetStatus()
     if not UnitExists("pet") then
         PrintMessage("No active pet detected.")
@@ -245,56 +188,61 @@ local function ShowPetStatus()
 
     local currentExperience = 0
     local maximumExperience = 0
-
     if GetPetExperience then
         currentExperience, maximumExperience = GetPetExperience()
     end
 
-    local availableTrainingPoints = GetCurrentPetTrainingPoints()
+    local availableTrainingPoints = nil
+    local trainingValues = GetPetInfoResults("GetPetTrainingPoints")
+    local totalTrainingPoints = trainingValues and trainingValues[1]
+    local spentTrainingPoints = trainingValues and trainingValues[2]
+    if type(totalTrainingPoints) == "number"
+        and type(spentTrainingPoints) == "number"
+    then
+        availableTrainingPoints = totalTrainingPoints - spentTrainingPoints
+    end
 
-    PrintMessage("|cff00aaffPet Status|r")
-    PrintStatusLine("Name", petName)
-    PrintStatusLine("Family", petFamily)
-    PrintStatusLine("Level", petLevel)
-
-    PrintStatusLine(
-        "Health",
+    local lines = {
+        "|cff00aaffPet Status|r",
+        string.format("|cffffffff%s|r - %s, level %d", petName, petFamily, petLevel),
+        " ",
         string.format(
-            "%s / %s",
+            "|cff9fc5e8Health:|r |cffffffff%s / %s|r",
             FormatNumber(currentHealth),
             FormatNumber(maximumHealth)
-        )
-    )
+        ),
+    }
 
     if maximumExperience and maximumExperience > 0 then
         local experiencePercent = math.ceil(
             currentExperience / maximumExperience * 100
         )
-
-        PrintStatusLine(
-            "Experience",
-            string.format(
-                "%s / %s (%d%%)",
-                FormatNumber(currentExperience),
-                FormatNumber(maximumExperience),
-                experiencePercent
-            )
-        )
+        table.insert(lines, string.format(
+            "|cff9fc5e8Experience:|r |cffffffff%s / %s (%d%%)|r",
+            FormatNumber(currentExperience),
+            FormatNumber(maximumExperience),
+            experiencePercent
+        ))
     elseif GetPetExperience then
-        PrintStatusLine("Experience", "No experience available")
+        table.insert(lines, "|cff9fc5e8Experience:|r |cffffffffNo experience available|r")
     else
-        PrintStatusLine("Experience", "Unavailable")
+        table.insert(lines, "|cff9fc5e8Experience:|r |cffffffffUnavailable|r")
     end
 
     if availableTrainingPoints ~= nil then
-        PrintStatusLine("Training Points", availableTrainingPoints)
+        table.insert(lines, string.format(
+            "|cff9fc5e8Training Points:|r |cffffffff%s|r",
+            tostring(availableTrainingPoints)
+        ))
     else
-        PrintStatusLine("Training Points", "Unavailable")
+        table.insert(lines, "|cff9fc5e8Training Points:|r |cffffffffUnavailable|r")
     end
 
-    PrintStatusLine("Happiness", GetHappinessText())
-    PrintStatusLine("Food types", GetPetFoodTypesText())
-    PrintStatusLine("Loyalty", GetLoyaltyText())
+    table.insert(lines, "|cff9fc5e8Happiness:|r |cffffffff" .. GetHappinessText() .. "|r")
+    table.insert(lines, "|cff9fc5e8Food types:|r |cffffffff" .. GetPetFoodTypesText() .. "|r")
+    table.insert(lines, "|cff9fc5e8Loyalty:|r |cffffffff" .. GetLoyaltyText() .. "|r")
+
+    ShowStatusReport(lines)
 end
 
 local function ShowSettings()
@@ -308,11 +256,547 @@ local function ShowSettings()
     PrintStatusLine("Warnings", warningsStatus)
     PrintStatusLine("Sound", soundStatus)
     PrintStatusLine("Mend Pet timer", mendTimerStatus)
-
     PrintStatusLine(
         "Warning interval",
         string.format("%d seconds", settings.warningInterval)
     )
+end
+
+
+-- Ability guide helpers.
+-- Beast Training must be open for GetTrainerServiceInfo to return
+-- the Hunter's currently unlocked ranks.
+
+local function NormalizeAbilityName(name)
+    if type(name) ~= "string" then
+        return ""
+    end
+
+    name = string.lower(name)
+    name = string.gsub(name, "[^%w]", "")
+
+    return name
+end
+
+local function GetAbilityRankKey(name, rank)
+    return NormalizeAbilityName(name) .. ":" .. tostring(rank)
+end
+
+local function GetTrainerAbilityRanks()
+    local unlocked = {}
+
+    if type(GetNumTrainerServices) ~= "function"
+        or type(GetTrainerServiceInfo) ~= "function"
+    then
+        return unlocked, false
+    end
+
+    local success, serviceCount = pcall(GetNumTrainerServices)
+    if not success or type(serviceCount) ~= "number" or serviceCount <= 0 then
+        return unlocked, false
+    end
+
+    local database = BeastCare and BeastCare.Abilities
+    if type(database) ~= "table" then
+        return unlocked, true
+    end
+
+    local function ExtractRank(text, allowTrailingNumber)
+        if type(text) ~= "string" then
+            return nil
+        end
+
+        -- Prefer an explicit rank label to avoid mistaking pet level/cost for rank.
+        local rank = tonumber(string.match(text, "[Rr]ank%s*(%d+)"))
+        if rank then
+            return rank
+        end
+
+        -- Some client builds return a bare rank string such as "1".
+        if string.match(text, "^%s*%d+%s*$") then
+            return tonumber(text)
+        end
+
+        -- Only accept a trailing number from the service name itself.
+        if allowTrailingNumber then
+            return tonumber(string.match(text, "(%d+)%s*$"))
+        end
+
+        return nil
+    end
+
+    local function FindAbilityKey(serviceName)
+        if type(serviceName) ~= "string" then
+            return nil
+        end
+
+        local normalizedService = NormalizeAbilityName(serviceName)
+        for abilityKey, ability in pairs(database) do
+            local normalizedAbility = NormalizeAbilityName(ability.name)
+            if normalizedService == normalizedAbility
+                or string.match(
+                    normalizedService,
+                    "^" .. normalizedAbility .. "rank%d+$"
+                )
+            then
+                return abilityKey
+            end
+        end
+
+        return nil
+    end
+
+    for index = 1, serviceCount do
+        local infoSuccess, name, status, _, requiredLevel, rankText =
+            pcall(GetTrainerServiceInfo, index)
+
+        if infoSuccess and type(name) == "string" then
+            local abilityKey = FindAbilityKey(name)
+            local rank = ExtractRank(rankText, false) or ExtractRank(name, true)
+
+            -- If the name contains a rank suffix, use that rank and strip the
+            -- suffix for the ability-name lookup.
+            if not abilityKey then
+                local baseName = string.gsub(
+                    name,
+                    "%s*[Rr]ank%s*%d+%s*$",
+                    ""
+                )
+                abilityKey = FindAbilityKey(baseName)
+            end
+
+            if abilityKey and rank then
+                local ability = database[abilityKey]
+                local rankExists = false
+                for _, rankData in ipairs(ability.ranks or {}) do
+                    if rankData.rank == rank then
+                        rankExists = true
+                        break
+                    end
+                end
+
+                if rankExists then
+                    unlocked[GetAbilityRankKey(ability.name, rank)] = {
+                        name = ability.name,
+                        rank = rank,
+                        status = status,
+                        requiredLevel = requiredLevel,
+                    }
+                end
+            end
+        end
+    end
+
+    return unlocked, true
+end
+
+
+local function GetPetSpellbookRanks()
+    local trained = {}
+
+    if not C_SpellBook
+        or type(C_SpellBook.GetSpellBookItemInfo) ~= "function"
+        or not Enum
+        or not Enum.SpellBookSpellBank
+        or not Enum.SpellBookSpellBank.Pet
+    then
+        return trained
+    end
+
+    local petSpellBank = Enum.SpellBookSpellBank.Pet
+
+    for slot = 1, 100 do
+        local success, info = pcall(
+            C_SpellBook.GetSpellBookItemInfo,
+            slot,
+            petSpellBank
+        )
+
+        if success and type(info) == "table" and info.spellID then
+            local databaseEntry
+
+            if BeastCare.AbilityBySpellID then
+                databaseEntry = BeastCare.AbilityBySpellID[info.spellID]
+            end
+
+            if databaseEntry
+                and databaseEntry.name
+                and databaseEntry.rank
+            then
+                local key = GetAbilityRankKey(
+                    databaseEntry.name,
+                    databaseEntry.rank
+                )
+
+                trained[key] = {
+                    spellID = info.spellID,
+                    name = databaseEntry.name,
+                    rank = databaseEntry.rank,
+                    isPassive = info.isPassive,
+                }
+            end
+        end
+    end
+
+    return trained
+end
+
+local function PetFamilyCanLearnAbility(ability, petFamily)
+    if not ability or type(ability.learnedBy) ~= "table" then
+        return false
+    end
+
+    if petFamily == "Unknown" then
+        return false
+    end
+
+    for _, family in ipairs(ability.learnedBy) do
+        if family == petFamily then
+            return true
+        end
+    end
+
+    return false
+end
+
+local function FormatTameSource(source)
+    if type(source) ~= "table" then
+        return "Unknown tame source"
+    end
+
+    local description = string.format(
+        "%s (%s, level %s) - %s",
+        tostring(source.creature or "Unknown creature"),
+        tostring(source.family or "unknown family"),
+        tostring(source.level or "unknown"),
+        tostring(source.zone or "unknown zone")
+    )
+
+    return description
+end
+
+local abilityReportWindow
+local abilityReportText
+local abilityReportContent
+
+local function GetAbilityReportWindow()
+    if abilityReportWindow then
+        return abilityReportWindow
+    end
+
+    local window = CreateFrame("Frame", "BeastCareAbilityReportWindow", UIParent, "BasicFrameTemplateWithInset")
+    window:SetSize(790, 600)
+    window:SetPoint("CENTER")
+    window:SetFrameStrata("DIALOG")
+    window:SetMovable(true)
+    window:EnableMouse(true)
+    window:RegisterForDrag("LeftButton")
+    window:SetClampedToScreen(true)
+    window:SetScript("OnDragStart", window.StartMoving)
+    window:SetScript("OnDragStop", window.StopMovingOrSizing)
+
+    if window.TitleText then
+        window.TitleText:SetText("BeastCare - Pet Ability Guide")
+    end
+
+    local scrollFrame = CreateFrame(
+        "ScrollFrame",
+        "BeastCareAbilityReportScrollFrame",
+        window,
+        "UIPanelScrollFrameTemplate"
+    )
+    scrollFrame:SetPoint("TOPLEFT", window, "TOPLEFT", 18, -42)
+    scrollFrame:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -36, 18)
+
+    local content = CreateFrame("Frame", nil, scrollFrame)
+    content:SetWidth(718)
+    content:SetHeight(1)
+    scrollFrame:SetScrollChild(content)
+
+    local text = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    text:SetPoint("TOPLEFT", content, "TOPLEFT", 0, 0)
+    text:SetWidth(700)
+    text:SetJustifyH("LEFT")
+    text:SetJustifyV("TOP")
+    text:SetWordWrap(true)
+    text:SetSpacing(2)
+
+    abilityReportWindow = window
+    abilityReportText = text
+    abilityReportContent = content
+    window.scrollFrame = scrollFrame
+    return window
+end
+
+local statusReportTexts = {}
+
+ShowAbilityReport = function(lines, title)
+    local window = GetAbilityReportWindow()
+    if window.TitleText then
+        window.TitleText:SetText(title or "BeastCare - Pet Ability Guide")
+    end
+    for _, lineText in ipairs(statusReportTexts) do
+        lineText:Hide()
+    end
+    abilityReportText:Show()
+    abilityReportText:SetText(table.concat(lines, "\n"))
+    abilityReportContent:SetHeight(math.max(1, abilityReportText:GetStringHeight() + 8))
+    window:Show()
+    window:Raise()
+    window.scrollFrame:SetVerticalScroll(0)
+end
+
+ShowStatusReport = function(lines)
+    local window = GetAbilityReportWindow()
+    if window.TitleText then
+        window.TitleText:SetText("BeastCare - Pet Status")
+    end
+
+    abilityReportText:SetText("")
+    abilityReportText:Hide()
+
+    local yOffset = 0
+    for index, line in ipairs(lines) do
+        local lineText = statusReportTexts[index]
+        if not lineText then
+            lineText = abilityReportContent:CreateFontString(
+                nil,
+                "ARTWORK",
+                "GameFontHighlightSmall"
+            )
+            lineText:SetWidth(700)
+            lineText:SetJustifyH("LEFT")
+            lineText:SetJustifyV("TOP")
+            lineText:SetWordWrap(true)
+            lineText:SetSpacing(2)
+            statusReportTexts[index] = lineText
+        end
+
+        lineText:ClearAllPoints()
+        lineText:SetPoint("TOPLEFT", abilityReportContent, "TOPLEFT", 0, -yOffset)
+        lineText:SetText(line)
+        lineText:Show()
+
+        -- Status rows are short; fixed row spacing avoids inspecting the
+        -- protected display string to measure its height.
+        yOffset = yOffset + 20
+    end
+
+    for index = #lines + 1, #statusReportTexts do
+        statusReportTexts[index]:Hide()
+    end
+
+    abilityReportContent:SetHeight(math.max(1, yOffset + 8))
+    window:Show()
+    window:Raise()
+    window.scrollFrame:SetVerticalScroll(0)
+end
+
+local function AddTameRecommendations(lines, rankData)
+    local recommendations = rankData.recommendedSources
+
+    if type(recommendations) == "table" then
+        local found = false
+        for _, faction in ipairs({ "Alliance", "Horde" }) do
+            local source = recommendations[faction]
+            if type(source) == "table" then
+                table.insert(lines, string.format(
+                    "      |cff9fc5e8%s:|r %s",
+                    faction,
+                    FormatTameSource(source)
+                ))
+                found = true
+            end
+        end
+        if found then
+            return
+        end
+    end
+
+    if type(rankData.sources) == "table" and #rankData.sources > 0 then
+        table.insert(lines, "      Tame: " .. FormatTameSource(rankData.sources[1]))
+    elseif rankData.noKnownSource then
+        table.insert(lines, "      No known tame source.")
+    else
+        table.insert(lines, "      Tame source not recorded.")
+    end
+end
+
+local function AddRankToSection(lines, ability, rankData, state, currentPetLevel)
+    local detail = string.format(
+        "Pet level %d | %d TP",
+        rankData.petLevel or 0,
+        rankData.trainingCost or 0
+    )
+
+    local stateText, stateColor
+    if state == "missing" then
+        stateText, stateColor = "Hunter has not learned this rank", "|cffff9933"
+    elseif state == "pet_knows_unlearned" then
+        stateText, stateColor = "Pet knows it; Hunter has not learned it", "|cffff9933"
+    elseif state == "unlocked_future" then
+        stateText, stateColor = "Unlocked; pet needs more levels", "|cffffff00"
+    elseif state == "unlocked" then
+        stateText, stateColor = "Ready to train", "|cffffff00"
+    elseif state == "trained" then
+        stateText, stateColor = "Already trained", "|cff55ff55"
+    elseif state == "future" then
+        stateText, stateColor = "Pet level too low", "|cffaaaaaa"
+    else
+        stateText, stateColor = "No known tame source", "|cffaaaaaa"
+    end
+
+    table.insert(lines, string.format(
+        "  |cffffffff%s - Rank %d|r  %s%s|r  |cffaaaaaa%s|r",
+        ability.name,
+        rankData.rank,
+        stateColor,
+        stateText,
+        detail
+    ))
+
+    if state == "missing" then
+        AddTameRecommendations(lines, rankData)
+    elseif state == "pet_knows_unlearned" then
+        table.insert(lines, "      Let your pet use this ability in combat so your Hunter can learn it.")
+    elseif state == "unlocked_future" then
+        table.insert(lines, string.format(
+            "      Your pet is level %d; this rank requires level %d.",
+            currentPetLevel or 0,
+            rankData.petLevel or 0
+        ))
+        table.insert(lines, "      Train it at Beast Training once your pet reaches that level.")
+    elseif state == "unlocked" then
+        table.insert(lines, "      Train this rank onto your pet at Beast Training.")
+    elseif state == "no_source" then
+        table.insert(lines, "      No known tame source.")
+    end
+end
+
+local function ShowPetAbilities(showOnlyMissing)
+    if not UnitExists("pet") then
+        PrintMessage("No active pet detected.")
+        return
+    end
+
+    if type(BeastCare.Abilities) ~= "table" then
+        PrintMessage("Ability database is not available. Check .toc load order.")
+        return
+    end
+
+    local unlocked, trainerIsOpen = GetTrainerAbilityRanks()
+    if not trainerIsOpen then
+        PrintMessage("Open Beast Training first, then run /bc abilities again.")
+        return
+    end
+
+    local petName = UnitName("pet") or "Unknown"
+    local petFamily = GetPetFamily()
+    local petLevel = UnitLevel("pet") or 0
+    local trained = GetPetSpellbookRanks()
+    local sections = {
+        missing = {},
+        pet_knows_unlearned = {},
+        trained = {},
+        future = {},
+        no_source = {},
+        unlocked_future = {},
+        unlocked = {},
+    }
+    local abilityKeys = {}
+
+    for abilityKey in pairs(BeastCare.Abilities) do
+        table.insert(abilityKeys, abilityKey)
+    end
+    table.sort(abilityKeys)
+
+    for _, abilityKey in ipairs(abilityKeys) do
+        local ability = BeastCare.Abilities[abilityKey]
+        if PetFamilyCanLearnAbility(ability, petFamily) then
+            for _, rankData in ipairs(ability.ranks or {}) do
+                local rankKey = GetAbilityRankKey(ability.name, rankData.rank)
+                local hunterUnlocked = unlocked[rankKey] ~= nil
+                local petHasRank = trained[rankKey] ~= nil
+                local petLevelTooLow = petLevel < (rankData.petLevel or 0)
+                local state
+
+                if petHasRank and not hunterUnlocked then
+                    -- Pet spellbook knowledge and Hunter training knowledge are
+                    -- different. The Hunter learns this rank after the pet uses it.
+                    state = "pet_knows_unlearned"
+                elseif petHasRank then
+                    state = "trained"
+                elseif hunterUnlocked and petLevelTooLow then
+                    state = "unlocked_future"
+                elseif hunterUnlocked then
+                    state = "unlocked"
+                elseif petLevelTooLow then
+                    state = "future"
+                elseif rankData.noKnownSource then
+                    state = "no_source"
+                else
+                    state = "missing"
+                end
+
+                if not showOnlyMissing
+                    or state == "missing"
+                    or state == "pet_knows_unlearned"
+                    or state == "unlocked_future"
+                    or state == "unlocked"
+                then
+                    table.insert(sections[state], {
+                        ability = ability,
+                        rankData = rankData,
+                        currentPetLevel = petLevel,
+                    })
+                end
+            end
+        end
+    end
+
+    local lines = {
+        string.format("|cff00aaff%s|r", showOnlyMissing and "Abilities to Learn or Train" or "Pet Ability Guide"),
+        string.format("|cffffffff%s|r - %s, level %d", petName, petFamily, petLevel),
+        " ",
+    }
+    local sectionOrder = {
+        { key = "missing", title = "Hunter Must Learn - Tame a Source" },
+        { key = "pet_knows_unlearned", title = "Learn from Your Pet in Combat" },
+        { key = "trained", title = "Already Trained on Pet" },
+        { key = "future", title = "Pet Level Too Low" },
+        { key = "no_source", title = "No Known Tame Source" },
+        { key = "unlocked_future", title = "Hunter Knows Rank - Pet Needs More Levels" },
+        { key = "unlocked", title = "Ready to Train at Beast Training" },
+    }
+    local shown = 0
+
+    for _, section in ipairs(sectionOrder) do
+        local entries = sections[section.key]
+        if #entries > 0 then
+            if shown > 0 then
+                table.insert(lines, " ")
+            end
+            table.insert(lines, "|cff9fc5e8" .. section.title .. "|r")
+            for _, entry in ipairs(entries) do
+                AddRankToSection(
+                    lines,
+                    entry.ability,
+                    entry.rankData,
+                    section.key,
+                    entry.currentPetLevel
+                )
+            end
+            shown = shown + 1
+        end
+    end
+
+    if shown == 0 then
+        table.insert(lines, showOnlyMissing
+            and "No abilities currently need taming or training."
+            or "No matching abilities found for this pet family.")
+    end
+
+    ShowAbilityReport(lines)
 end
 
 local function ShowHelp()
@@ -320,11 +804,16 @@ local function ShowHelp()
 
     PrintHelpLine("/bc status", "Show active pet status.")
     PrintHelpLine(
+        "/bc abilities",
+        "Show tame-learned abilities for the active pet."
+    )
+    PrintHelpLine(
         "/bc inspect",
         "Show the name and family of a selected player's pet."
     )
     PrintHelpLine("/bc settings", "Show current BeastCare settings.")
     PrintHelpLine("/bc options", "Open BeastCare options.")
+    PrintHelpLine("/bc menu", "Open or close the BeastCare command menu.")
     PrintHelpLine("/bc interval 20", "Set warning interval.")
     PrintHelpLine("/bc warnings on/off", "Enable or disable feeding warnings.")
     PrintHelpLine("/bc sound on/off", "Enable or disable warning sounds.")
@@ -375,13 +864,13 @@ local function ShowLoyaltyAnnouncement(message)
 end
 
 local frame = CreateFrame("Frame")
+
 frame.lastHappinessWarning = nil
 frame.lastWarningTime = nil
 frame.lastPetGUID = nil
 frame.lastLoyaltyLevel = nil
-frame.lastPetLevelGUID = nil
-frame.lastPetLevel = nil
 
+-- Creates a movable window for an active pet aura.
 local function CreateBuffTimerWindow(frameName, title, titleColor)
     local window = CreateFrame("Frame", frameName, UIParent)
 
@@ -410,11 +899,7 @@ local function CreateBuffTimerWindow(frameName, title, titleColor)
         titleColor[3]
     )
 
-    window.timer = window:CreateFontString(
-        nil,
-        "OVERLAY",
-        "GameFontHighlight"
-    )
+    window.timer = window:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     window.timer:SetPoint("BOTTOMLEFT", window.icon, "BOTTOMRIGHT", 8, 4)
     window.timer:SetText("")
 
@@ -518,7 +1003,11 @@ local function CheckPetHappiness()
         return
     end
 
-    local happiness = GetCurrentPetHappiness()
+    local happinessValues = GetPetInfoResults("GetPetHappiness")
+    local happiness = happinessValues and happinessValues[1]
+    if type(happiness) ~= "number" then
+        return
+    end
 
     if happiness ~= 1 and happiness ~= 2 then
         ResetHappinessWarningState()
@@ -527,7 +1016,6 @@ local function CheckPetHappiness()
 
     local currentTime = GetTime()
     local happinessChanged = frame.lastHappinessWarning ~= happiness
-
     local warningDue = not frame.lastWarningTime
         or (currentTime - frame.lastWarningTime >= settings.warningInterval)
 
@@ -554,50 +1042,7 @@ local function CheckPetLoyalty()
     local petGUID = UnitGUID("pet")
     local loyaltyLevel, loyaltyName = GetLoyaltyInfo()
 
-    if not petGUID or not loyaltyName then
-        return
-    end
-
-    -- WoW Forever supplies a title, such as Rebellious or Unruly,
-    -- but does not supply a numerical loyalty level.
-    if IsWoWForeverPetAPI() then
-        if frame.lastPetGUID ~= petGUID then
-            frame.lastPetGUID = petGUID
-            frame.lastLoyaltyLevel = loyaltyName
-
-            PrintMessage(string.format(
-                "Tracking %s at Loyalty - %s.",
-                UnitName("pet") or "pet",
-                loyaltyName
-            ))
-            return
-        end
-
-        if frame.lastLoyaltyLevel == nil then
-            frame.lastLoyaltyLevel = loyaltyName
-            return
-        end
-
-        if frame.lastLoyaltyLevel ~= loyaltyName then
-            local petName = UnitName("pet") or "Your pet"
-
-            local message = string.format(
-                "%s loyalty changed to %s!",
-                petName,
-                loyaltyName
-            )
-
-            PrintMessage(message)
-            ShowLoyaltyAnnouncement(message)
-
-            frame.lastLoyaltyLevel = loyaltyName
-        end
-
-        return
-    end
-
-    -- Classic Era and TBC Anniversary provide both level and title.
-    if not loyaltyLevel then
+    if not petGUID or not loyaltyLevel or not loyaltyName then
         return
     end
 
@@ -621,7 +1066,6 @@ local function CheckPetLoyalty()
 
     if loyaltyLevel > frame.lastLoyaltyLevel then
         local petName = UnitName("pet") or "Your pet"
-
         local message = string.format(
             "%s reached Loyalty Level %d - %s!",
             petName,
@@ -636,96 +1080,48 @@ local function CheckPetLoyalty()
     frame.lastLoyaltyLevel = loyaltyLevel
 end
 
-local function ResetPetLevelTracking()
-    frame.lastPetLevelGUID = nil
-    frame.lastPetLevel = nil
-end
-
-local function CheckPetLevel()
-    if not UnitExists("pet") then
-        ResetPetLevelTracking()
-        return
-    end
-
-    local petGUID = UnitGUID("pet")
-    local petLevel = UnitLevel("pet")
-
-    if not petGUID or not petLevel or petLevel <= 0 then
-        return
-    end
-
-    -- A newly summoned or newly tamed pet establishes a baseline only.
-    -- It must not trigger a false level-up notification.
-    if frame.lastPetLevelGUID ~= petGUID then
-        frame.lastPetLevelGUID = petGUID
-        frame.lastPetLevel = petLevel
-
-        PrintMessage(string.format(
-            "Tracking %s at level %d.",
-            UnitName("pet") or "pet",
-            petLevel
-        ))
-
-        return
-    end
-
-    if not frame.lastPetLevel then
-        frame.lastPetLevel = petLevel
-        return
-    end
-
-    if petLevel > frame.lastPetLevel then
-        local petName = UnitName("pet") or "Your pet"
-
-        local message = string.format(
-            "%s reached level %d!",
-            petName,
-            petLevel
-        )
-
-        PrintMessage(message)
-        ShowLoyaltyAnnouncement(message)
-    end
-
-    frame.lastPetLevel = petLevel
-end
-
 local function GetPetAuraByName(auraName, allowRankSuffix)
-    -- WoW Forever uses C_UnitAuras through BeastCare_Forever.lua.
-    if BeastCare and type(BeastCare.GetPetAuraByName) == "function" then
-        return BeastCare.GetPetAuraByName(
-            auraName,
-            allowRankSuffix
-        )
+    if not UnitExists("pet") then
+        return nil
     end
 
-    -- Classic Era and TBC Anniversary use the original UnitAura API.
-    if not UnitExists("pet") or type(UnitAura) ~= "function" then
+    if not C_UnitAuras
+        or type(C_UnitAuras.GetAuraDataByIndex) ~= "function"
+    then
         return nil
     end
 
     for index = 1, 40 do
-        local name, icon, _, _, duration, expirationTime = UnitAura(
+        local success, auraData = pcall(
+            C_UnitAuras.GetAuraDataByIndex,
             "pet",
             index,
             "HELPFUL"
         )
 
-        if not name then
+        if not success then
+            return nil
+        end
+        if auraData == nil then
             break
         end
 
-        local matchesAura = name == auraName
+        if type(auraData) == "table" then
+            local auraNameFound = auraData.name
+            local matchesAura = auraNameFound == auraName
 
-        if allowRankSuffix and type(name) == "string" then
-            matchesAura = string.find(
-                name,
-                "^" .. auraName
-            ) ~= nil
-        end
+            if allowRankSuffix and type(auraNameFound) == "string" then
+                matchesAura = string.find(
+                    auraNameFound,
+                    "^" .. auraName
+                ) ~= nil
+            end
 
-        if matchesAura then
-            return icon, duration, expirationTime
+            if matchesAura then
+                return auraData.icon,
+                    auraData.duration,
+                    auraData.expirationTime
+            end
         end
     end
 
@@ -748,10 +1144,7 @@ local function UpdateBuffTimerWindow(window, auraName, allowRankSuffix)
     local remainingTime = 0
 
     if expirationTime and expirationTime > 0 then
-        remainingTime = math.max(
-            0,
-            math.ceil(expirationTime - GetTime())
-        )
+        remainingTime = math.max(0, math.ceil(expirationTime - GetTime()))
     elseif duration and duration > 0 then
         remainingTime = math.ceil(duration)
     end
@@ -768,12 +1161,7 @@ local function UpdateBuffTimerWindow(window, auraName, allowRankSuffix)
 end
 
 -- Options panel
-
-local optionsPanel = CreateFrame(
-    "Frame",
-    "BeastCareOptionsPanel",
-    UIParent
-)
+local optionsPanel = CreateFrame("Frame", "BeastCareOptionsPanel", UIParent)
 
 optionsPanel.name = ADDON_NAME
 
@@ -798,7 +1186,7 @@ optionsPanel.subtitle:SetPoint(
     -8
 )
 optionsPanel.subtitle:SetText(
-    "Hunter pet-care tools for Classic Era, TBC Anniversary and WoW Forever."
+    "Hunter pet-care tools for Burning Crusade Anniversary."
 )
 
 optionsPanel.warningCheckbox = CreateFrame(
@@ -815,12 +1203,11 @@ optionsPanel.warningCheckbox:SetPoint(
     -22
 )
 
-optionsPanel.warningCheckbox.label =
-    optionsPanel.warningCheckbox:CreateFontString(
-        nil,
-        "ARTWORK",
-        "GameFontNormal"
-    )
+optionsPanel.warningCheckbox.label = optionsPanel.warningCheckbox:CreateFontString(
+    nil,
+    "ARTWORK",
+    "GameFontNormal"
+)
 optionsPanel.warningCheckbox.label:SetPoint(
     "LEFT",
     optionsPanel.warningCheckbox,
@@ -844,12 +1231,11 @@ optionsPanel.soundCheckbox:SetPoint(
     -8
 )
 
-optionsPanel.soundCheckbox.label =
-    optionsPanel.soundCheckbox:CreateFontString(
-        nil,
-        "ARTWORK",
-        "GameFontNormal"
-    )
+optionsPanel.soundCheckbox.label = optionsPanel.soundCheckbox:CreateFontString(
+    nil,
+    "ARTWORK",
+    "GameFontNormal"
+)
 optionsPanel.soundCheckbox.label:SetPoint(
     "LEFT",
     optionsPanel.soundCheckbox,
@@ -872,7 +1258,6 @@ optionsPanel.mendWindowCheckbox:SetPoint(
     0,
     -8
 )
-
 optionsPanel.mendWindowCheckbox.label =
     optionsPanel.mendWindowCheckbox:CreateFontString(
         nil,
@@ -984,7 +1369,7 @@ optionsPanel.helpText:SetPoint(
     -22
 )
 optionsPanel.helpText:SetText(
-    "Use /bc status to view your active pet status."
+    "Use /bc menu or the minimap button for quick commands."
 )
 
 local function UpdateOptionsPanel()
@@ -996,7 +1381,6 @@ local function UpdateOptionsPanel()
     optionsPanel.soundCheckbox:SetChecked(settings.soundEnabled)
     optionsPanel.mendWindowCheckbox:SetChecked(settings.mendWindowEnabled)
     optionsPanel.intervalSlider:SetValue(settings.warningInterval)
-
     optionsPanel.intervalValue:SetText(
         string.format("%d seconds", settings.warningInterval)
     )
@@ -1031,7 +1415,6 @@ optionsPanel.intervalSlider:SetScript("OnValueChanged", function(_, value)
     local interval = math.floor(value + 0.5)
 
     GetSettings().warningInterval = interval
-
     optionsPanel.intervalValue:SetText(
         string.format("%d seconds", interval)
     )
@@ -1086,8 +1469,183 @@ local function OpenOptionsPanel()
     PrintMessage("Unable to open the Options panel in this client.")
 end
 
--- Timers
+local commandMenu
+local minimapButton
 
+local function ToggleCommandMenu()
+    if not commandMenu then
+        return
+    end
+    if commandMenu:IsShown() then
+        commandMenu:Hide()
+    else
+        commandMenu:Show()
+        commandMenu:Raise()
+    end
+end
+
+local function CreateBeastCareCommandMenu()
+    if commandMenu then
+        return
+    end
+
+    local menu = CreateFrame(
+        "Frame",
+        "BeastCareCommandMenu",
+        UIParent,
+        "BasicFrameTemplateWithInset"
+    )
+    menu:SetSize(250, 210)
+    menu:SetPoint("CENTER")
+    menu:SetFrameStrata("DIALOG")
+    menu:SetMovable(true)
+    menu:EnableMouse(true)
+    menu:RegisterForDrag("LeftButton")
+    menu:SetClampedToScreen(true)
+    menu:SetScript("OnDragStart", menu.StartMoving)
+    menu:SetScript("OnDragStop", menu.StopMovingOrSizing)
+    if menu.TitleText then
+        menu.TitleText:SetText("BeastCare Commands")
+    end
+
+    local function AddMenuButton(name, label, yOffset, callback)
+        local button = CreateFrame("Button", name, menu, "UIPanelButtonTemplate")
+        button:SetSize(205, 26)
+        button:SetPoint("TOP", menu, "TOP", 0, yOffset)
+        button:SetText(label)
+        button:SetScript("OnClick", callback)
+        return button
+    end
+
+    AddMenuButton("BeastCareMenuStatus", "Pet Status", -38, ShowPetStatus)
+    AddMenuButton("BeastCareMenuAbilities", "Pet Abilities", -70, function()
+        ShowPetAbilities(false)
+    end)
+    AddMenuButton("BeastCareMenuInspect", "Inspect Target Pet", -102, function()
+        if BeastCare and BeastCare.InspectTargetPet then
+            BeastCare.InspectTargetPet()
+        else
+            PrintMessage("Pet Inspect module is not available.")
+        end
+    end)
+    AddMenuButton("BeastCareMenuOptions", "BeastCare Options", -134, OpenOptionsPanel)
+
+    local hint = menu:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    hint:SetPoint("BOTTOM", menu, "BOTTOM", 0, 12)
+    hint:SetText("Drag this window to move it.")
+
+    commandMenu = menu
+end
+
+local function UpdateMinimapButtonPosition()
+    if not minimapButton or not Minimap then
+        return
+    end
+
+    local settings = GetSettings()
+    local angle = math.rad(settings.minimapButtonAngle or 225)
+    local radius = 80
+    minimapButton:ClearAllPoints()
+    minimapButton:SetPoint(
+        "CENTER",
+        Minimap,
+        "CENTER",
+        math.cos(angle) * radius,
+        math.sin(angle) * radius
+    )
+end
+
+local function CreateBeastCareMinimapButton()
+    if minimapButton or not Minimap then
+        return
+    end
+
+    local button = CreateFrame("Button", "BeastCareMinimapButton", Minimap)
+    button:SetSize(32, 32)
+    button:SetFrameStrata("MEDIUM")
+    button:SetFrameLevel(Minimap:GetFrameLevel() + 8)
+    button:EnableMouse(true)
+    button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    button:RegisterForDrag("LeftButton")
+    button:SetMovable(true)
+
+    local icon = button:CreateTexture(nil, "ARTWORK")
+    icon:SetTexture(132162)
+    icon:SetSize(20, 20)
+    icon:SetPoint("CENTER")
+    button.icon = icon
+
+    local border = button:CreateTexture(nil, "OVERLAY")
+    border:SetTexture("Interface\Minimap\MiniMap-TrackingBorder")
+    border:SetAllPoints(button)
+
+    button.isDragging = false
+    button:SetScript("OnDragStart", function(self)
+        self.isDragging = true
+        self:SetScript("OnUpdate", function(dragButton)
+            if not Minimap or not GetCursorPosition then
+                return
+            end
+            local centerX, centerY = Minimap:GetCenter()
+            local scale = Minimap:GetEffectiveScale()
+            local cursorX, cursorY = GetCursorPosition()
+            cursorX, cursorY = cursorX / scale, cursorY / scale
+            local dx, dy = cursorX - centerX, cursorY - centerY
+            local angle = math.atan2(dy, dx)
+            local radius = 80
+            dragButton:ClearAllPoints()
+            dragButton:SetPoint(
+                "CENTER",
+                Minimap,
+                "CENTER",
+                math.cos(angle) * radius,
+                math.sin(angle) * radius
+            )
+            GetSettings().minimapButtonAngle = math.deg(angle)
+        end)
+    end)
+    button:SetScript("OnDragStop", function(self)
+        self.isDragging = false
+        self:SetScript("OnUpdate", nil)
+        self.suppressNextClick = true
+        C_Timer.After(0, function()
+            if self then
+                self.suppressNextClick = false
+            end
+        end)
+    end)
+    button:SetScript("OnClick", function(self, mouseButton)
+        if self.suppressNextClick then
+            return
+        end
+        if mouseButton == "RightButton" then
+            OpenOptionsPanel()
+        elseif mouseButton == "LeftButton" then
+            ToggleCommandMenu()
+        end
+    end)
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:AddLine("BeastCare")
+        GameTooltip:AddLine("Left-click: commands", 1, 1, 1)
+        GameTooltip:AddLine("Right-click: options", 1, 1, 1)
+        GameTooltip:AddLine("Drag: move button", 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+
+    minimapButton = button
+    UpdateMinimapButtonPosition()
+end
+
+local function InitializeBeastCareMenu()
+    CreateBeastCareCommandMenu()
+    CreateBeastCareMinimapButton()
+end
+
+-- Timers
 local elapsedSinceLastCheck = 0
 local elapsedSinceBuffCheck = 0
 
@@ -1100,7 +1658,6 @@ frame:SetScript("OnUpdate", function(_, elapsed)
 
         CheckPetHappiness()
         CheckPetLoyalty()
-		CheckPetLevel()
     end
 
     if elapsedSinceBuffCheck >= 0.25 then
@@ -1124,8 +1681,6 @@ frame:SetScript("OnUpdate", function(_, elapsed)
     end
 end)
 
--- Slash commands
-
 SLASH_BEASTCARE1 = "/beastcare"
 SLASH_BEASTCARE2 = "/bc"
 
@@ -1137,6 +1692,11 @@ SlashCmdList["BEASTCARE"] = function(message)
 
     command = command or ""
     argument = argument or ""
+
+    if command == "abilities" then
+        ShowPetAbilities(false)
+        return
+    end
 
     if command == "status" then
         ShowPetStatus()
@@ -1160,6 +1720,14 @@ SlashCmdList["BEASTCARE"] = function(message)
 
     if command == "options" then
         OpenOptionsPanel()
+        return
+    end
+
+    if command == "menu" then
+        if not commandMenu then
+            InitializeBeastCareMenu()
+        end
+        ToggleCommandMenu()
         return
     end
 
@@ -1257,7 +1825,6 @@ SlashCmdList["BEASTCARE"] = function(message)
         ADDON_VERSION,
         ADDON_AUTHOR
     ))
-
     PrintMessage("Type |cffffffff/bc help|r for available commands.")
 end
 
@@ -1285,12 +1852,19 @@ frame:SetScript("OnEvent", function(self, event, unit)
         )
 
         RegisterOptionsPanel()
+        InitializeBeastCareMenu()
 
         PrintMessage(string.format(
             "v%s by %s loaded.",
             ADDON_VERSION,
             ADDON_AUTHOR
         ))
+
+        if UnitExists("pet") then
+            PrintMessage("Active pet detected.")
+        else
+            PrintMessage("No active pet detected.")
+        end
 
         return
     end
