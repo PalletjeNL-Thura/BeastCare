@@ -171,7 +171,6 @@ local function PrintHelpLine(command, description)
     ))
 end
 
-local ShowAbilityReport
 local ShowStatusReport
 
 local function ShowPetStatus()
@@ -263,303 +262,55 @@ local function ShowSettings()
 end
 
 
--- Ability guide helpers.
--- Beast Training must be open for GetTrainerServiceInfo to return
--- the Hunter's currently unlocked ranks.
-
-local function NormalizeAbilityName(name)
-    if type(name) ~= "string" then
-        return ""
-    end
-
-    name = string.lower(name)
-    name = string.gsub(name, "[^%w]", "")
-
-    return name
-end
-
-local function GetAbilityRankKey(name, rank)
-    return NormalizeAbilityName(name) .. ":" .. tostring(rank)
-end
-
-local function GetTrainerAbilityRanks()
-    local unlocked = {}
-
-    if type(GetNumTrainerServices) ~= "function"
-        or type(GetTrainerServiceInfo) ~= "function"
-    then
-        return unlocked, false
-    end
-
-    local success, serviceCount = pcall(GetNumTrainerServices)
-    if not success or type(serviceCount) ~= "number" or serviceCount <= 0 then
-        return unlocked, false
-    end
-
-    local database = BeastCare and BeastCare.Abilities
-    if type(database) ~= "table" then
-        return unlocked, true
-    end
-
-    local function ExtractRank(text, allowTrailingNumber)
-        if type(text) ~= "string" then
-            return nil
-        end
-
-        -- Prefer an explicit rank label to avoid mistaking pet level/cost for rank.
-        local rank = tonumber(string.match(text, "[Rr]ank%s*(%d+)"))
-        if rank then
-            return rank
-        end
-
-        -- Some client builds return a bare rank string such as "1".
-        if string.match(text, "^%s*%d+%s*$") then
-            return tonumber(text)
-        end
-
-        -- Only accept a trailing number from the service name itself.
-        if allowTrailingNumber then
-            return tonumber(string.match(text, "(%d+)%s*$"))
-        end
-
-        return nil
-    end
-
-    local function FindAbilityKey(serviceName)
-        if type(serviceName) ~= "string" then
-            return nil
-        end
-
-        local normalizedService = NormalizeAbilityName(serviceName)
-        for abilityKey, ability in pairs(database) do
-            local normalizedAbility = NormalizeAbilityName(ability.name)
-            if normalizedService == normalizedAbility
-                or string.match(
-                    normalizedService,
-                    "^" .. normalizedAbility .. "rank%d+$"
-                )
-            then
-                return abilityKey
-            end
-        end
-
-        return nil
-    end
-
-    for index = 1, serviceCount do
-        local infoSuccess, name, status, _, requiredLevel, rankText =
-            pcall(GetTrainerServiceInfo, index)
-
-        if infoSuccess and type(name) == "string" then
-            local abilityKey = FindAbilityKey(name)
-            local rank = ExtractRank(rankText, false) or ExtractRank(name, true)
-
-            -- If the name contains a rank suffix, use that rank and strip the
-            -- suffix for the ability-name lookup.
-            if not abilityKey then
-                local baseName = string.gsub(
-                    name,
-                    "%s*[Rr]ank%s*%d+%s*$",
-                    ""
-                )
-                abilityKey = FindAbilityKey(baseName)
-            end
-
-            if abilityKey and rank then
-                local ability = database[abilityKey]
-                local rankExists = false
-                for _, rankData in ipairs(ability.ranks or {}) do
-                    if rankData.rank == rank then
-                        rankExists = true
-                        break
-                    end
-                end
-
-                if rankExists then
-                    unlocked[GetAbilityRankKey(ability.name, rank)] = {
-                        name = ability.name,
-                        rank = rank,
-                        status = status,
-                        requiredLevel = requiredLevel,
-                    }
-                end
-            end
-        end
-    end
-
-    return unlocked, true
-end
-
-
-local function GetPetSpellbookRanks()
-    local trained = {}
-
-    if not C_SpellBook
-        or type(C_SpellBook.GetSpellBookItemInfo) ~= "function"
-        or not Enum
-        or not Enum.SpellBookSpellBank
-        or not Enum.SpellBookSpellBank.Pet
-    then
-        return trained
-    end
-
-    local petSpellBank = Enum.SpellBookSpellBank.Pet
-
-    for slot = 1, 100 do
-        local success, info = pcall(
-            C_SpellBook.GetSpellBookItemInfo,
-            slot,
-            petSpellBank
-        )
-
-        if success and type(info) == "table" and info.spellID then
-            local databaseEntry
-
-            if BeastCare.AbilityBySpellID then
-                databaseEntry = BeastCare.AbilityBySpellID[info.spellID]
-            end
-
-            if databaseEntry
-                and databaseEntry.name
-                and databaseEntry.rank
-            then
-                local key = GetAbilityRankKey(
-                    databaseEntry.name,
-                    databaseEntry.rank
-                )
-
-                trained[key] = {
-                    spellID = info.spellID,
-                    name = databaseEntry.name,
-                    rank = databaseEntry.rank,
-                    isPassive = info.isPassive,
-                }
-            end
-        end
-    end
-
-    return trained
-end
-
-local function PetFamilyCanLearnAbility(ability, petFamily)
-    if not ability or type(ability.learnedBy) ~= "table" then
-        return false
-    end
-
-    if petFamily == "Unknown" then
-        return false
-    end
-
-    for _, family in ipairs(ability.learnedBy) do
-        if family == petFamily then
-            return true
-        end
-    end
-
-    return false
-end
-
-local function FormatTameSource(source)
-    if type(source) ~= "table" then
-        return "Unknown tame source"
-    end
-
-    local description = string.format(
-        "%s (%s, level %s) - %s",
-        tostring(source.creature or "Unknown creature"),
-        tostring(source.family or "unknown family"),
-        tostring(source.level or "unknown"),
-        tostring(source.zone or "unknown zone")
-    )
-
-    return description
-end
-
-local abilityReportWindow
-local abilityReportText
-local abilityReportContent
-
-local function GetAbilityReportWindow()
-    if abilityReportWindow then
-        return abilityReportWindow
-    end
-
-    local window = CreateFrame("Frame", "BeastCareAbilityReportWindow", UIParent, "BasicFrameTemplateWithInset")
-    window:SetSize(790, 600)
-    window:SetPoint("CENTER")
-    window:SetFrameStrata("DIALOG")
-    window:SetMovable(true)
-    window:EnableMouse(true)
-    window:RegisterForDrag("LeftButton")
-    window:SetClampedToScreen(true)
-    window:SetScript("OnDragStart", window.StartMoving)
-    window:SetScript("OnDragStop", window.StopMovingOrSizing)
-
-    if window.TitleText then
-        window.TitleText:SetText("BeastCare - Pet Ability Guide")
-    end
-
-    local scrollFrame = CreateFrame(
-        "ScrollFrame",
-        "BeastCareAbilityReportScrollFrame",
-        window,
-        "UIPanelScrollFrameTemplate"
-    )
-    scrollFrame:SetPoint("TOPLEFT", window, "TOPLEFT", 18, -42)
-    scrollFrame:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -36, 18)
-
-    local content = CreateFrame("Frame", nil, scrollFrame)
-    content:SetWidth(718)
-    content:SetHeight(1)
-    scrollFrame:SetScrollChild(content)
-
-    local text = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    text:SetPoint("TOPLEFT", content, "TOPLEFT", 0, 0)
-    text:SetWidth(700)
-    text:SetJustifyH("LEFT")
-    text:SetJustifyV("TOP")
-    text:SetWordWrap(true)
-    text:SetSpacing(2)
-
-    abilityReportWindow = window
-    abilityReportText = text
-    abilityReportContent = content
-    window.scrollFrame = scrollFrame
-    return window
-end
-
+-- Pet Status report window. The Ability Guide has its own UI in BeastCare_guide.lua.
+local statusReportWindow
+local statusReportContent
 local statusReportTexts = {}
 
-ShowAbilityReport = function(lines, title)
-    local window = GetAbilityReportWindow()
-    if window.TitleText then
-        window.TitleText:SetText(title or "BeastCare - Pet Ability Guide")
-    end
-    for _, lineText in ipairs(statusReportTexts) do
-        lineText:Hide()
-    end
-    abilityReportText:Show()
-    abilityReportText:SetText(table.concat(lines, "\n"))
-    abilityReportContent:SetHeight(math.max(1, abilityReportText:GetStringHeight() + 8))
-    window:Show()
-    window:Raise()
-    window.scrollFrame:SetVerticalScroll(0)
-end
-
 ShowStatusReport = function(lines)
-    local window = GetAbilityReportWindow()
-    if window.TitleText then
-        window.TitleText:SetText("BeastCare - Pet Status")
+    if not statusReportWindow then
+        local window = CreateFrame(
+            "Frame",
+            "BeastCareStatusReportWindow",
+            UIParent,
+            "BasicFrameTemplateWithInset"
+        )
+        window:SetSize(790, 600)
+        window:SetPoint("CENTER")
+        window:SetFrameStrata("DIALOG")
+        window:SetMovable(true)
+        window:EnableMouse(true)
+        window:RegisterForDrag("LeftButton")
+        window:SetClampedToScreen(true)
+        window:SetScript("OnDragStart", window.StartMoving)
+        window:SetScript("OnDragStop", window.StopMovingOrSizing)
+
+        if window.TitleText then
+            window.TitleText:SetText("BeastCare - Pet Status")
+        end
+
+        local scrollFrame = CreateFrame(
+            "ScrollFrame",
+            "BeastCareStatusReportScrollFrame",
+            window,
+            "UIPanelScrollFrameTemplate"
+        )
+        scrollFrame:SetPoint("TOPLEFT", window, "TOPLEFT", 18, -42)
+        scrollFrame:SetPoint("BOTTOMRIGHT", window, "BOTTOMRIGHT", -36, 18)
+
+        local content = CreateFrame("Frame", nil, scrollFrame)
+        content:SetWidth(718)
+        content:SetHeight(1)
+        scrollFrame:SetScrollChild(content)
+        window.scrollFrame = scrollFrame
+        statusReportWindow = window
+        statusReportContent = content
     end
 
-    abilityReportText:SetText("")
-    abilityReportText:Hide()
-
-    local yOffset = 0
     for index, line in ipairs(lines) do
         local lineText = statusReportTexts[index]
         if not lineText then
-            lineText = abilityReportContent:CreateFontString(
+            lineText = statusReportContent:CreateFontString(
                 nil,
                 "ARTWORK",
                 "GameFontHighlightSmall"
@@ -573,231 +324,29 @@ ShowStatusReport = function(lines)
         end
 
         lineText:ClearAllPoints()
-        lineText:SetPoint("TOPLEFT", abilityReportContent, "TOPLEFT", 0, -yOffset)
+        lineText:SetPoint("TOPLEFT", statusReportContent, "TOPLEFT", 0, -(index - 1) * 20)
         lineText:SetText(line)
         lineText:Show()
-
-        -- Status rows are short; fixed row spacing avoids inspecting the
-        -- protected display string to measure its height.
-        yOffset = yOffset + 20
     end
 
     for index = #lines + 1, #statusReportTexts do
         statusReportTexts[index]:Hide()
     end
 
-    abilityReportContent:SetHeight(math.max(1, yOffset + 8))
-    window:Show()
-    window:Raise()
-    window.scrollFrame:SetVerticalScroll(0)
-end
-
-local function AddTameRecommendations(lines, rankData)
-    local recommendations = rankData.recommendedSources
-
-    if type(recommendations) == "table" then
-        local found = false
-        for _, faction in ipairs({ "Alliance", "Horde" }) do
-            local source = recommendations[faction]
-            if type(source) == "table" then
-                table.insert(lines, string.format(
-                    "      |cff9fc5e8%s:|r %s",
-                    faction,
-                    FormatTameSource(source)
-                ))
-                found = true
-            end
-        end
-        if found then
-            return
-        end
-    end
-
-    if type(rankData.sources) == "table" and #rankData.sources > 0 then
-        table.insert(lines, "      Tame: " .. FormatTameSource(rankData.sources[1]))
-    elseif rankData.noKnownSource then
-        table.insert(lines, "      No known tame source.")
-    else
-        table.insert(lines, "      Tame source not recorded.")
-    end
-end
-
-local function AddRankToSection(lines, ability, rankData, state, currentPetLevel)
-    local detail = string.format(
-        "Pet level %d | %d TP",
-        rankData.petLevel or 0,
-        rankData.trainingCost or 0
-    )
-
-    local stateText, stateColor
-    if state == "missing" then
-        stateText, stateColor = "Hunter has not learned this rank", "|cffff9933"
-    elseif state == "pet_knows_unlearned" then
-        stateText, stateColor = "Pet knows it; Hunter has not learned it", "|cffff9933"
-    elseif state == "unlocked_future" then
-        stateText, stateColor = "Unlocked; pet needs more levels", "|cffffff00"
-    elseif state == "unlocked" then
-        stateText, stateColor = "Ready to train", "|cffffff00"
-    elseif state == "trained" then
-        stateText, stateColor = "Already trained", "|cff55ff55"
-    elseif state == "future" then
-        stateText, stateColor = "Pet level too low", "|cffaaaaaa"
-    else
-        stateText, stateColor = "No known tame source", "|cffaaaaaa"
-    end
-
-    table.insert(lines, string.format(
-        "  |cffffffff%s - Rank %d|r  %s%s|r  |cffaaaaaa%s|r",
-        ability.name,
-        rankData.rank,
-        stateColor,
-        stateText,
-        detail
-    ))
-
-    if state == "missing" then
-        AddTameRecommendations(lines, rankData)
-    elseif state == "pet_knows_unlearned" then
-        table.insert(lines, "      Let your pet use this ability in combat so your Hunter can learn it.")
-    elseif state == "unlocked_future" then
-        table.insert(lines, string.format(
-            "      Your pet is level %d; this rank requires level %d.",
-            currentPetLevel or 0,
-            rankData.petLevel or 0
-        ))
-        table.insert(lines, "      Train it at Beast Training once your pet reaches that level.")
-    elseif state == "unlocked" then
-        table.insert(lines, "      Train this rank onto your pet at Beast Training.")
-    elseif state == "no_source" then
-        table.insert(lines, "      No known tame source.")
-    end
+    statusReportContent:SetHeight(math.max(1, #lines * 20 + 8))
+    statusReportWindow:Show()
+    statusReportWindow:Raise()
+    statusReportWindow.scrollFrame:SetVerticalScroll(0)
 end
 
 local function ShowPetAbilities(showOnlyMissing)
-    if not UnitExists("pet") then
-        PrintMessage("No active pet detected.")
-        return
+    if BeastCare and type(BeastCare.ShowPetAbilities) == "function" then
+        BeastCare.ShowPetAbilities(showOnlyMissing)
+    else
+        PrintMessage("Pet Ability Guide module is not available. Check .toc load order.")
     end
-
-    if type(BeastCare.Abilities) ~= "table" then
-        PrintMessage("Ability database is not available. Check .toc load order.")
-        return
-    end
-
-    local unlocked, trainerIsOpen = GetTrainerAbilityRanks()
-    if not trainerIsOpen then
-        PrintMessage("Open Beast Training first, then run /bc abilities again.")
-        return
-    end
-
-    local petName = UnitName("pet") or "Unknown"
-    local petFamily = GetPetFamily()
-    local petLevel = UnitLevel("pet") or 0
-    local trained = GetPetSpellbookRanks()
-    local sections = {
-        missing = {},
-        pet_knows_unlearned = {},
-        trained = {},
-        future = {},
-        no_source = {},
-        unlocked_future = {},
-        unlocked = {},
-    }
-    local abilityKeys = {}
-
-    for abilityKey in pairs(BeastCare.Abilities) do
-        table.insert(abilityKeys, abilityKey)
-    end
-    table.sort(abilityKeys)
-
-    for _, abilityKey in ipairs(abilityKeys) do
-        local ability = BeastCare.Abilities[abilityKey]
-        if PetFamilyCanLearnAbility(ability, petFamily) then
-            for _, rankData in ipairs(ability.ranks or {}) do
-                local rankKey = GetAbilityRankKey(ability.name, rankData.rank)
-                local hunterUnlocked = unlocked[rankKey] ~= nil
-                local petHasRank = trained[rankKey] ~= nil
-                local petLevelTooLow = petLevel < (rankData.petLevel or 0)
-                local state
-
-                if petHasRank and not hunterUnlocked then
-                    -- Pet spellbook knowledge and Hunter training knowledge are
-                    -- different. The Hunter learns this rank after the pet uses it.
-                    state = "pet_knows_unlearned"
-                elseif petHasRank then
-                    state = "trained"
-                elseif hunterUnlocked and petLevelTooLow then
-                    state = "unlocked_future"
-                elseif hunterUnlocked then
-                    state = "unlocked"
-                elseif petLevelTooLow then
-                    state = "future"
-                elseif rankData.noKnownSource then
-                    state = "no_source"
-                else
-                    state = "missing"
-                end
-
-                if not showOnlyMissing
-                    or state == "missing"
-                    or state == "pet_knows_unlearned"
-                    or state == "unlocked_future"
-                    or state == "unlocked"
-                then
-                    table.insert(sections[state], {
-                        ability = ability,
-                        rankData = rankData,
-                        currentPetLevel = petLevel,
-                    })
-                end
-            end
-        end
-    end
-
-    local lines = {
-        string.format("|cff00aaff%s|r", showOnlyMissing and "Abilities to Learn or Train" or "Pet Ability Guide"),
-        string.format("|cffffffff%s|r - %s, level %d", petName, petFamily, petLevel),
-        " ",
-    }
-    local sectionOrder = {
-        { key = "missing", title = "Hunter Must Learn - Tame a Source" },
-        { key = "pet_knows_unlearned", title = "Learn from Your Pet in Combat" },
-        { key = "trained", title = "Already Trained on Pet" },
-        { key = "future", title = "Pet Level Too Low" },
-        { key = "no_source", title = "No Known Tame Source" },
-        { key = "unlocked_future", title = "Hunter Knows Rank - Pet Needs More Levels" },
-        { key = "unlocked", title = "Ready to Train at Beast Training" },
-    }
-    local shown = 0
-
-    for _, section in ipairs(sectionOrder) do
-        local entries = sections[section.key]
-        if #entries > 0 then
-            if shown > 0 then
-                table.insert(lines, " ")
-            end
-            table.insert(lines, "|cff9fc5e8" .. section.title .. "|r")
-            for _, entry in ipairs(entries) do
-                AddRankToSection(
-                    lines,
-                    entry.ability,
-                    entry.rankData,
-                    section.key,
-                    entry.currentPetLevel
-                )
-            end
-            shown = shown + 1
-        end
-    end
-
-    if shown == 0 then
-        table.insert(lines, showOnlyMissing
-            and "No abilities currently need taming or training."
-            or "No matching abilities found for this pet family.")
-    end
-
-    ShowAbilityReport(lines)
 end
+
 
 local function ShowHelp()
     PrintMessage("|cff00aaffCommands|r")
@@ -1537,6 +1086,35 @@ local function CreateBeastCareCommandMenu()
     commandMenu = menu
 end
 
+local function GetMinimapButtonRadius(button)
+    if not Minimap or not button then
+        return 0
+    end
+
+    local minimapWidth, minimapHeight = Minimap:GetWidth(), Minimap:GetHeight()
+    local buttonWidth, buttonHeight = button:GetWidth(), button:GetHeight()
+
+    -- Houd de knop binnen de minimap, rekening houdend met beide groottes.
+    local radius = math.min(minimapWidth, minimapHeight) / 2
+        - math.max(buttonWidth, buttonHeight) / 2
+
+    return math.max(0, radius)
+end
+
+local function GetMinimapButtonRadius()
+    if not Minimap then
+        return 0
+    end
+
+    local minimapRadius = math.min(
+        Minimap:GetWidth(),
+        Minimap:GetHeight()
+    ) / 2
+
+    local outsideEdgeOffset = 2
+    return minimapRadius + outsideEdgeOffset
+end
+
 local function UpdateMinimapButtonPosition()
     if not minimapButton or not Minimap then
         return
@@ -1544,7 +1122,27 @@ local function UpdateMinimapButtonPosition()
 
     local settings = GetSettings()
     local angle = math.rad(settings.minimapButtonAngle or 225)
-    local radius = 80
+    local radius = GetMinimapButtonRadius()
+
+    minimapButton:ClearAllPoints()
+    minimapButton:SetPoint(
+        "CENTER",
+        Minimap,
+        "CENTER",
+        math.cos(angle) * radius,
+        math.sin(angle) * radius
+    )
+end
+
+local function UpdateMinimapButtonPosition()
+    if not minimapButton or not Minimap then
+        return
+    end
+
+    local settings = GetSettings()
+    local angle = math.rad(settings.minimapButtonAngle or 225)
+    local radius = GetMinimapButtonRadius(minimapButton)
+
     minimapButton:ClearAllPoints()
     minimapButton:SetPoint(
         "CENTER",
@@ -1592,7 +1190,7 @@ local function CreateBeastCareMinimapButton()
             cursorX, cursorY = cursorX / scale, cursorY / scale
             local dx, dy = cursorX - centerX, cursorY - centerY
             local angle = math.atan2(dy, dx)
-            local radius = 80
+            local radius = GetMinimapButtonRadius()
             dragButton:ClearAllPoints()
             dragButton:SetPoint(
                 "CENTER",

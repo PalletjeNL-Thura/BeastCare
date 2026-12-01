@@ -5,7 +5,7 @@ BeastCare is a Hunter pet-care addon for **WoW Forever**. Version 1.0 focuses on
 ## Features
 
 - **Pet status** (`/bc status`): name, family, level, health, experience, training points, happiness, accepted food types and loyalty.
-- **Pet ability guide** (`/bc abilities`): shows tame-learned abilities for your active pet, including ranks, pet-level requirements and known tame sources. Open **Beast Training** before running this command so the addon can read the Hunter's unlocked ranks.
+- **Pet ability guide** (`/bc abilities`): shows tame-learned abilities for your active pet, including ranks, pet-level requirements and known tame sources. 
 - **Feeding reminders** for Content and Unhappy pets, with an optional sound and a configurable repeat interval.
 - **Loyalty change notifications** when the pet's loyalty title changes.
 - **Feed Pet Effect and Mend Pet timers** with draggable windows. The Mend Pet timer can be switched off in the options.
@@ -58,6 +58,15 @@ BeastCare 1.0 is intended for WoW Forever only. It is not intended for Classic E
 - WoW Forever-only release.
 - Includes pet status, feeding warnings, pet ability guide, loyalty notifications and pet buff timers.
 - Provides a command menu, minimap button and options panel.
+
+
+### 1.1.0
+- Fixed minimap button positioning. Its position stays around the minimap edge and is saved when you drag it.
+- Updated the Pet Ability Guide layout:
+- Shows the Hunter’s next rank first, with tame-source suggestions where available.
+- Shows ranks the pet is too low level to learn, followed by lower ranks the Hunter can still learn.
+- Uses more visible section headings and no longer lists ranks already trained on the pet.
+- Moved the Pet Ability Guide into its own `BeastCare_guide.lua` file.
 
 ## Author
 
