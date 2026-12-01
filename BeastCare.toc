@@ -9,3 +9,4 @@
 BeastCare_Abilities.lua
 BeastCare.lua
 BeastCare_Inspect.lua
+BeastCare_guide.lua
