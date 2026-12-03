@@ -68,6 +68,10 @@ BeastCare 1.0 is intended for WoW Forever only. It is not intended for Classic E
 - Uses more visible section headings and no longer lists ranks already trained on the pet.
 - Moved the Pet Ability Guide into its own `BeastCare_guide.lua` file.
 
+
+### 1.1.1
+- Fixed the menu constantly popping up
+
 ## Author
 
 Created by **ThuraNL (PalletjeNL)**.

@@ -1084,6 +1084,7 @@ local function CreateBeastCareCommandMenu()
     hint:SetText("Drag this window to move it.")
 
     commandMenu = menu
+    menu:Hide()
 end
 
 local function GetMinimapButtonRadius(button)
