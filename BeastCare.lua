@@ -418,6 +418,8 @@ frame.lastHappinessWarning = nil
 frame.lastWarningTime = nil
 frame.lastPetGUID = nil
 frame.lastLoyaltyLevel = nil
+frame.lastPetLevelGUID = nil
+frame.lastPetLevel = nil
 
 -- Creates a movable window for an active pet aura.
 local function CreateBuffTimerWindow(frameName, title, titleColor)
@@ -627,6 +629,41 @@ local function CheckPetLoyalty()
     end
 
     frame.lastLoyaltyLevel = loyaltyLevel
+end
+
+local function CheckPetLevel()
+    if not UnitExists("pet") then
+        frame.lastPetLevelGUID = nil
+        frame.lastPetLevel = nil
+        return
+    end
+
+    local petGUID = UnitGUID("pet")
+    local petLevel = UnitLevel("pet")
+    if not petGUID or type(petLevel) ~= "number" or petLevel < 1 then
+        return
+    end
+
+    if frame.lastPetLevelGUID ~= petGUID then
+        frame.lastPetLevelGUID = petGUID
+        frame.lastPetLevel = petLevel
+        return
+    end
+
+    if not frame.lastPetLevel then
+        frame.lastPetLevel = petLevel
+        return
+    end
+
+    if petLevel > frame.lastPetLevel then
+        local petName = UnitName("pet") or "Your pet"
+        local message = string.format("%s reached level %d!", petName, petLevel)
+
+        PrintMessage(message)
+        ShowLoyaltyAnnouncement(message)
+    end
+
+    frame.lastPetLevel = petLevel
 end
 
 local function GetPetAuraByName(auraName, allowRankSuffix)
@@ -1257,6 +1294,7 @@ frame:SetScript("OnUpdate", function(_, elapsed)
 
         CheckPetHappiness()
         CheckPetLoyalty()
+        CheckPetLevel()
     end
 
     if elapsedSinceBuffCheck >= 0.25 then
