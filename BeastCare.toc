@@ -2,7 +2,7 @@
 ## Interface: 16001
 ## Notes: Hunter pet care WoW Forever
 ## Author: ThuraNL (PalletjeNL)
-## Version: 1.0.0
+## Version: 1.1.2
 ## SavedVariables: BeastCareDB
 ## IconTexture: Interface\AddOns\BeastCare\BeastCare
 
